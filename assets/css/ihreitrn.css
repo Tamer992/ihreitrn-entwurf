@@ -1,4 +1,4 @@
-/* Ergänzungen zur Ankatec-CSS für ihreitrn.de */
+/* Ergänzungen zur Basis-CSS für ihreitrn.de */
 .logo__zeichen{color:var(--dunkel);height:2.5rem;width:auto}
 .logo__text{font:700 1.3rem/1 Lato,sans-serif;color:var(--dunkel);letter-spacing:-.2px}
 .logo__text span{color:var(--akzent-text)}

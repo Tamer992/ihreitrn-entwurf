@@ -1,4 +1,4 @@
-# Baut index.html im Ankatec-Aufbau mit den Texten von ihreitrn.de.
+# Baut index.html im neuen Aufbau mit den Texten von ihreitrn.de.
 # Aufruf: python server/bauen-start.py   (liest index-original.html, schreibt index.html)
 import re, os
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -13,9 +13,9 @@ head = re.sub(r'<script src="assets/js/darstellung.js[^>]*></script>\s*', '', he
 head = head.replace('content="#fbfaf7"', 'content="#fbfaf7"')
 head = head.replace('<link rel="icon"', '''<link rel="preload" href="/assets/fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/lato-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/ankatec.css?v=c5">
-<link rel="stylesheet" href="/assets/css/ankatec-ihreitrn.css?v=31">
-<script src="/assets/js/ankatec.js?v=1" defer></script>
+<link rel="stylesheet" href="/assets/css/design.css?v=c6">
+<link rel="stylesheet" href="/assets/css/ihreitrn.css?v=31">
+<script src="/assets/js/design.js?v=1" defer></script>
 <link rel="icon"''', 1)
 
 TEL, TELF = '01520 7872002', 'tel:+4915207872002'

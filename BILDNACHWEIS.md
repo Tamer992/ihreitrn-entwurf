@@ -197,7 +197,7 @@ als Code in den HTML-Dateien, damit es sich dem hellen und dunklen Modus anpasst
    Screenreader und Suchmaschinen
 4. Hier in dieser Datei die **Quelle eintragen**, bevor Sie es vergessen
 
-## Fotos für den Ankatec-Entwurf der Startseite (15.12.2026)
+## Fotos für den Entwurf der Startseite (15.12.2026)
 
 Alle von Unsplash (Unsplash-Lizenz, kostenlos), Dateien in `assets/img/`. Fotograf laut Fotoseite. Mischung aus Personen und Technik.
 

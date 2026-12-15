@@ -83,8 +83,6 @@ a{color:inherit}
 .karussell--orte a{display:block;text-align:center;font:700 1.25rem/1.3 var(--titel);text-decoration:none;display:flex;align-items:center;justify-content:center;height:100%;min-height:3.5rem;padding:0 .5rem;color:#495568;transition:color .3s}
 
 .ablauf,.foto{display:flex;justify-content:flex-end;padding:5rem var(--rand);background:linear-gradient(rgba(11,19,33,.12),rgba(11,19,33,.12)),var(--foto) center/cover}
-.ablauf{--foto:url(../img/ankatec-lagerhalle-polierter-beton-1600.webp)}
-.foto{--foto:url(../img/ankatec-lagerhalle-glaenzender-boden-1600.webp)}
 .ablauf__karte{width:min(100%,40rem);background:#fff;border-radius:1rem;padding:clamp(1.5rem,3.5vw,3.5rem)}
 .ablauf li{display:flex;gap:1.25rem;padding:1.25rem 0;border-top:1px solid var(--linie)}.ablauf li:last-child{padding-bottom:0}
 .ablauf h3{font-size:1.25rem;margin-bottom:.25rem}.ablauf li p{margin:0;font-size:1.25rem}
@@ -98,7 +96,7 @@ a{color:inherit}
 .pfeile a{display:flex;gap:.6rem;align-items:center;min-height:2.75rem;text-decoration:none;transition:color .3s}
 .pfeile .ico{width:1.1rem;height:1.1rem;color:var(--stahl);transition:transform .3s var(--aus)}
 
-.aktion{border-radius:1rem;padding:clamp(3rem,6vw,5.5rem) clamp(1.5rem,3vw,3rem);color:#fff;background:linear-gradient(90deg,#0f1b2d 15%,rgba(15,27,45,.25) 80%),url(../img/ankatec-industrieboden-logistikhalle-1600.webp) center/cover}
+.aktion{border-radius:1rem;padding:clamp(3rem,6vw,5.5rem) clamp(1.5rem,3vw,3rem);color:#fff;background:linear-gradient(90deg,#0f1b2d 15%,rgba(15,27,45,.25) 80%)}
 .aktion h2,.aktion p{max-width:32rem}.aktion h2{color:#fff}.aktion p{color:#ffffffcc}
 
 .angebot{padding-top:0}
@@ -111,7 +109,7 @@ a{color:inherit}
 .warum ul{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
 .warum li{display:flex}
 .grund{width:100%;min-height:11rem;border-radius:1rem;padding:2rem;color:#fff;background:linear-gradient(90deg,#0f1b2d 30%,rgba(15,27,45,.35)),var(--foto) center/cover;transition:box-shadow .3s}
-.grund--1{--foto:url(../img/ankatec-untergrund-vorbereitet-900.webp)}.grund--2{--foto:url(../img/ankatec-halle-stahlstuetzen-betonboden-900.webp)}.grund--3{--foto:url(../img/ankatec-neue-halle-beschichtet-900.webp)}.grund--4{--foto:url(../img/ankatec-hallenboden-fertig-glanz-900.webp)}
+
 .grund h3{color:#fff;font-size:1.35rem}.grund p{max-width:22rem;margin:0;color:#ffffffcc;font-size:1.25rem}
 
 .projekte ul{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem}

@@ -1,0 +1,3 @@
+# Dateien unveraendert speichern (keine Zeilenende-Umwandlung),
+# damit PC und Hermes-VM byte-gleiche Dateien haben.
+* -text

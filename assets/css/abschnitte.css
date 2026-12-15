@@ -1,0 +1,294 @@
+/* Abschnitte-Entwurf 09.11.2026: Zielgruppen, Ablauf, Abschluss der Startseite.
+   Nur diese Klassen, alles andere bleibt in style.css. */
+
+/* Zielgruppen: zwei Spalten, Struktur nur durch Linien */
+.zg { display: grid; gap: 0; }
+.zg__spalte {
+  display: block;
+  padding: var(--sp-4) 0;
+  border-top: 1px solid var(--line-strong);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 200ms var(--ease-out);
+}
+.zg__label { margin: 0 0 var(--sp-2); font-size: 1.1875rem; font-weight: 500; color: var(--ink-muted); }
+.zg__spalte h3 { font-size: var(--step-2); font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; max-width: 22ch; margin: 0 0 var(--sp-2); }
+.zg__text { margin: 0 0 var(--sp-4); color: var(--ink-muted); font-size: 1.0625rem; }
+.zg__link { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 600; color: var(--accent-text); }
+.zg__link svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 200ms var(--ease-out); }
+@media (min-width: 52em) {
+  .zg { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .zg__spalte { padding-right: var(--sp-5); }
+  .zg__spalte + .zg__spalte { padding-left: var(--sp-5); padding-right: 0; border-left: 1px solid var(--line); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .zg__spalte:hover { border-top-color: var(--accent); }
+  .zg__spalte:hover .zg__link svg { transform: translateX(4px); }
+}
+
+/* Ablauf: vier Verben, Haarlinie zeichnet sich von links */
+.ablauf { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-4); }
+.ablauf li { position: relative; padding-top: var(--sp-3); }
+.ablauf li::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: var(--line-strong); transform-origin: left; transform: scaleX(1);
+}
+.ablauf b { display: block; font-size: var(--step-2); font-weight: 600; letter-spacing: -0.01em; margin-bottom: 0.5rem; }
+.ablauf span { color: var(--ink-muted); font-size: 1.0625rem; line-height: 1.5; }
+@media (min-width: 52em) { .ablauf { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-4); } }
+@media (prefers-reduced-motion: no-preference) {
+  .js .ablauf::before { content: none; }
+  .js .ablauf li::before { transform: scaleX(0); transition: transform 700ms var(--ease-out); }
+  .js .ablauf.is-visible li::before { transform: scaleX(1); }
+  .js .ablauf li:nth-child(2)::before { transition-delay: 80ms; }
+  .js .ablauf li:nth-child(3)::before { transition-delay: 160ms; }
+  .js .ablauf li:nth-child(4)::before { transition-delay: 240ms; }
+}
+
+/* Abschluss: flache Fläche, Text links, Aktion rechts */
+.abschluss {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: var(--sp-4) var(--sp-5);
+  padding: var(--sp-5) 0;
+  border-top: 1px solid var(--line-strong);
+}
+.abschluss h2 { font-size: var(--step-3); font-weight: 600; letter-spacing: -0.02em; margin: 0 0 var(--sp-1); }
+.abschluss p { margin: 0; color: var(--ink-muted); max-width: 34ch; }
+.abschluss__aktion { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); }
+.abschluss__link { font-weight: 600; color: var(--ink); border-bottom: 1px solid var(--line-strong); padding-bottom: 2px; text-decoration: none; transition: border-color 200ms var(--ease-out); }
+.abschluss__link:hover { border-bottom-color: var(--accent); }
+.abschluss .btn:active { transform: scale(0.97); }
+
+/* Unternehmen: Branchenzeile unter dem Einleitungstext */
+.branchen { margin: var(--sp-3) 0 0; color: var(--ink-muted); font-size: 1.0625rem; }
+
+/* Unternehmen: Leistungen in vier Gruppen, je eine Haarlinie, keine Kacheln */
+.lg { display: grid; }
+.lg__gruppe { display: grid; gap: var(--sp-3); padding: var(--sp-4) 0; border-top: 1px solid var(--line-strong); }
+.lg__gruppe > h3, .lg__kopf h2 { font-size: var(--step-1); font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; margin: 0; }
+.lg__gruppe ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-3); }
+.lg__gruppe li :is(h3,h4) { font-size: 1.0625rem; font-weight: 600; margin: 0 0 0.25rem; }
+.lg__gruppe li p { margin: 0; color: var(--ink-muted); font-size: 1rem; line-height: 1.5; max-width: 30ch; }
+.lg__gruppe li :is(h3,h4), .lg__gruppe li p { hyphens: auto; overflow-wrap: break-word; }
+@media (min-width: 40em) {
+  .lg__gruppe ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4); }
+}
+@media (min-width: 72em) {
+  .lg__gruppe { grid-template-columns: minmax(0, 1fr) minmax(0, 3.2fr); gap: var(--sp-5); padding: var(--sp-5) 0; }
+}
+
+/* Leistungs-Auswahl (Privatkunden, Unternehmen): links die Gruppen, rechts die Einträge der gewählten Gruppe.
+   Reines CSS mit Radio-Feldern, am Handy wird daraus eine Ziehharmonika. */
+.sel, .sel * { overflow-anchor: none; }
+.sel { display: grid; border-top: 1px solid var(--line-strong); }
+.sel__radio { position: fixed; top: 0; left: 0; opacity: 0; pointer-events: none; } /* fixed: Fokus per Tippen scrollt sonst zum Radio am Abschnittsanfang */
+.sel__tab {
+  display: block; cursor: pointer;
+  padding: var(--sp-3) 0 var(--sp-3) var(--sp-3);
+  border-bottom: 1px solid var(--line);
+  box-shadow: inset 2px 0 0 transparent;
+  font-size: var(--step-2); font-weight: 600; letter-spacing: -0.01em; line-height: 1.2;
+  color: var(--ink-subtle);
+  transition: color 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
+}
+.sel__radio:checked + .sel__tab { color: var(--ink); box-shadow: inset 2px 0 0 var(--accent); }
+.sel__radio:focus-visible + .sel__tab { outline: 2px solid var(--accent); outline-offset: -2px; }
+.sel__tab:active { transform: scale(0.99); }
+@media (hover: hover) and (pointer: fine) { .sel__tab:hover { color: var(--ink); } }
+.sel__panel { display: none; grid-row: 20; padding: var(--sp-4) 0 var(--sp-4) var(--sp-3); border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line); } /* Handy: Panel unter der ganzen Liste, die Reiter bewegen sich beim Wechsel nicht */
+.sel__radio:checked + .sel__tab + .sel__panel { display: block; animation: sel-ein 260ms var(--ease-out); }
+.sel__panel > h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Leistungen als Zeilen: Name links, ein Satz rechts, Haarlinie dazwischen */
+.sel { counter-reset: sel; }
+.sel__tab { counter-increment: sel; font-size: 1.125rem; font-weight: 500; }
+.sel__tab::before { content: "0" counter(sel); display: inline-block; width: 2.25rem; font-size: 0.75rem; font-weight: 400; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; color: var(--ink-subtle); transition: color 200ms var(--ease-out); }
+.sel__radio:checked + .sel__tab::before { color: var(--accent); }
+.sel__panel ul { list-style: none; margin: 0; padding: 0; display: block; }
+.sel__panel li { display: grid; gap: 0.3rem 2rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line); transition: border-color 200ms var(--ease-out); }
+.sel__panel li:first-child { padding-top: 0.2rem; }
+.sel__panel li:last-child { border-bottom: 0; padding-bottom: 0; }
+@media (hover: hover) and (pointer: fine) { .sel__panel li:not(:last-child):hover { border-bottom-color: var(--accent); } }
+.sel__panel li h3, .sel__panel li h4 { font-size: 1.1875rem; font-weight: 600; letter-spacing: -0.005em; margin: 0; }
+.sel__panel li p { margin: 0; color: var(--ink-muted); font-size: 1.0625rem; line-height: 1.55; max-width: 46ch; }
+@keyframes sel-ein { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (min-width: 52em) {
+  .sel { grid-template-columns: minmax(15rem, 1fr) minmax(0, 2.4fr); column-gap: var(--sp-5); border-bottom: 1px solid var(--line); }
+  .sel__tab { grid-column: 1; }
+  .sel__tab:last-of-type { border-bottom: 0; }
+  .sel__panel { grid-column: 2; grid-row: 1 / span 8; padding: var(--sp-3) 0 var(--sp-3) var(--sp-5); border-top: 0; border-bottom: 0; border-left: 1px solid var(--line); }
+  .sel__panel li { grid-template-columns: minmax(11rem, 1fr) minmax(0, 1.4fr); align-items: baseline; }
+  .sel__panel li p { font-size: 1.0625rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sel__radio:checked + .sel__tab + .sel__panel { animation: none; }
+}
+
+/* Fußzeile aufgeräumt (09.11.2026): vier feste Spalten, oben bündig. Links Marke und Kontakt, rechts Seiten, Einsatzorte, Rechtliches.
+   Ohne große Wortmarke. Die Blöcke footer__top und footer__bottom lösen sich per display: contents auf, damit alles in einem Raster liegt. */
+.footer { padding-top: var(--sp-5); }
+.footer__wortmarke { display: none; }
+.footer .wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--sp-4); row-gap: var(--sp-4); }
+.footer__top, .footer__bottom { display: contents; }
+.footer__intro, .footer__kontakt { grid-column: 1 / -1; }
+.footer__intro p { margin-top: var(--sp-2); max-width: 32ch; font-size: 0.9375rem; }
+.footer .footer__kontakt { display: grid; gap: 0.5rem; align-content: start; }
+.footer .footer__kontakt .footer__kanaele { margin-top: 0; flex-direction: column; gap: 0.4rem; }
+.footer .footer__kontakt .footer__zeiten { margin-top: 0.25rem; max-width: 26ch; font-size: 0.875rem; }
+.footer__bottom nav { align-self: start; }
+.footer__bottom nav::before { content: attr(aria-label); display: block; margin-bottom: 0.75rem; font-size: 0.875rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ink-subtle); }
+.footer .footer__bottom ul, .footer .footer__bottom nav:first-child ul { display: flex; flex-direction: column; gap: 0.5rem; }
+.footer__bottom nav:last-child { grid-column: 1 / -1; }
+.footer .footer__klein { grid-column: 1 / -1; margin-top: var(--sp-2); padding-top: var(--sp-3); border-top: 1px solid var(--line); justify-content: space-between; }
+@media (min-width: 52em) {
+  .footer .wrap { grid-template-columns: 1.5fr 1fr 1.1fr 1fr; column-gap: var(--sp-5); }
+  .footer__intro { grid-column: 1; grid-row: 1; }
+  .footer__kontakt { grid-column: 1; grid-row: 2; }
+  .footer__bottom nav { grid-row: 1 / span 2; }
+  .footer__bottom nav:nth-child(1) { grid-column: 2; }
+  .footer__bottom nav:nth-child(2) { grid-column: 3; }
+  .footer__bottom nav:nth-child(3) { grid-column: 4; }
+  .footer .footer__klein { margin-top: var(--sp-3); }
+}
+@media (min-width: 52em) {
+  .footer__intro p { display: none; }
+  .footer .footer__kontakt { margin-top: var(--sp-1); }
+  .footer .footer__kontakt .footer__kanaele { flex-direction: row; flex-wrap: wrap; gap: 0.25rem var(--sp-3); }
+}
+@media (min-width: 52em) {
+  .footer .wrap { grid-template-rows: auto 1fr auto; }
+  .footer__kontakt { align-self: start; }
+  .footer .footer__klein { grid-row: 3; }
+}
+@media (max-width: 51.99em) {
+  .footer__intro p { display: none; }
+  .footer__bottom nav { grid-column: 1 / -1; }
+  .footer .footer__bottom nav:nth-child(-n+2) ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.25rem var(--sp-3); }
+  .footer .footer__bottom nav:last-child ul { flex-direction: row; gap: 0.25rem var(--sp-4); }
+}
+
+/* Fußzeile: Kontakt und Erreichbar als beschriftete Gruppen, Überschriften wie bei den Linkspalten */
+.footer__label { margin: 0 0 0.75rem; font-size: 0.875rem; font-weight: 600; color: var(--ink-subtle); }
+.footer .footer__kontakt { display: grid; grid-template-columns: 1fr; gap: var(--sp-4); }
+.footer .footer__gruppe { display: grid; gap: 0.4rem; align-content: start; }
+.footer .footer__gruppe .footer__label { margin-bottom: 0.35rem; }
+.footer .footer__gruppe .footer__kanaele { flex-direction: column; gap: 0.4rem; }
+.footer .footer__gruppe .footer__zeiten { margin: 0; max-width: none; font-size: 1rem; color: var(--ink-muted); line-height: 1.5; }
+@media (min-width: 52em) {
+  .footer .footer__kontakt { grid-template-columns: repeat(2, minmax(0, auto)); justify-content: start; column-gap: var(--sp-5); margin-top: var(--sp-2); }
+}
+@media (min-width: 52em) {
+  .footer .wrap { grid-template-columns: 2fr 1fr 1.1fr 1fr; }
+  .footer .footer__gruppe .footer__zeiten { white-space: nowrap; }
+}
+@media (max-width: 51.99em) {
+  .footer .footer__kontakt { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--sp-3); }
+  .footer .footer__gruppe .footer__kanaele a { overflow-wrap: anywhere; }
+}
+
+/* Fußzeile ohne Logo (die Kopfzeile trägt es schon): alle fünf Gruppen in einer Reihe */
+.footer__intro { display: none; }
+@media (min-width: 52em) {
+  .footer .wrap { grid-template-columns: 1.25fr 1.45fr 0.9fr 1.2fr 0.9fr; grid-template-rows: auto auto; column-gap: var(--sp-4); }
+  .footer .footer__kontakt { display: contents; }
+  .footer__gruppe { grid-row: 1; }
+  .footer__gruppe:nth-child(1) { grid-column: 1; }
+  .footer__gruppe:nth-child(2) { grid-column: 2; }
+  .footer__bottom nav { grid-row: 1; }
+  .footer__bottom nav:nth-child(1) { grid-column: 3; }
+  .footer__bottom nav:nth-child(2) { grid-column: 4; }
+  .footer__bottom nav:nth-child(3) { grid-column: 5; }
+  .footer .footer__klein { grid-row: 2; }
+}
+
+/* Vollbreite Fotos neben Text rechnen mit 100vw, das schließt eine Bildlaufleiste ein und macht /geschaeftskunden am schmalen Fenster 8 px zu breit. */
+.section--foto { overflow-x: clip; }
+
+/* Über mich: Orte als eine Textzeile statt als Pillen */
+.ortszeile { margin: 0 0 var(--sp-3); max-width: 62ch; color: var(--ink-muted); font-size: 1.0625rem; line-height: 1.8; }
+
+/* Preise: zwei flache Spalten mit Haarlinie statt zwei Karten. Beide Tarife gleich gewichtet. */
+.tarife .tarif { background: none; border: 0; border-top: 1px solid var(--line-strong); border-radius: 0; box-shadow: none; padding: var(--sp-4) 0 0; color: var(--ink); gap: var(--sp-2); }
+.tarife .tarif h2 { font-size: 1.1875rem; font-weight: 500; color: var(--ink-muted); letter-spacing: 0; margin: 0 0 var(--sp-1); }
+.tarife .tarif .tarif__preis b { font-weight: 600; color: var(--ink); }
+.tarife .tarif .tarif__preis span { color: var(--ink-subtle); }
+.tarife .tarif .tarif__brutto { margin-top: 0; color: var(--ink-muted); }
+.tarife .tarif .tarif__daten { margin-top: var(--sp-2); border-top: 0; }
+.tarife .tarif .tarif__daten div { border-color: var(--line); }
+.tarife .tarif .tarif__daten div:first-child { border-top: 1px solid var(--line); }
+.tarife .tarif .tarif__daten dt { color: var(--ink-muted); }
+.tarife .tarif .tarif__daten dd { color: var(--ink); }
+.tarife .tarif .arrow-link { color: var(--accent); margin-top: var(--sp-2); }
+@media (min-width: 56em) {
+  .tarife { grid-template-columns: 1fr 1fr; gap: 0; }
+  .tarife .tarif { padding: var(--sp-4) var(--sp-5) 0 0; }
+  .tarife .tarif + .tarif { padding: var(--sp-4) 0 0 var(--sp-5); border-left: 1px solid var(--line); }
+  .tarife .tarif + .tarif { border-top-color: var(--line-strong); }
+}
+@media (max-width: 55.99em) { .tarife { gap: var(--sp-5); } }
+
+/* Regeln unter den Tarifen: Linien statt Haken-Symbole */
+.tarife-regeln .price-list { gap: 0; }
+.tarife-regeln .price-list svg { display: none; }
+.tarife-regeln .price-list li { display: block; padding: 0.8rem 0; border-top: 1px solid var(--line); }
+.tarife-regeln .price-list li:last-child { border-bottom: 1px solid var(--line); }
+/* Absatz und Liste starten auf einer Linie, gleiche Schrift */
+.tarife-regeln > p { margin: 0; padding: 0.8rem 0; border-top: 1px solid var(--line); font-size: 1.125rem; line-height: 1.5; max-width: none; }
+.tarife-regeln .price-list { margin: 0; }
+.tarife-regeln .price-list li { line-height: 1.5; }
+/* Abschnitts-Überschriften auf allen Seiten kleiner (vorher bis 52 px, jetzt bis 36 px) */
+.section h2, .section-head h2 { font-size: clamp(1.625rem, 1.3rem + 1.3vw, 2.25rem); line-height: 1.12; }
+
+/* Leistungs-Auswahl größer */
+.sel__tab { font-size: 1.375rem; padding-block: 1.35rem; }
+.sel__tab::before { font-size: 0.875rem; width: 2.5rem; }
+.sel__panel li { padding: 1.5rem 0; }
+.sel__panel li:first-child { padding-top: 0.5rem; }
+.sel__panel li h3, .sel__panel li h4 { font-size: 1.375rem; }
+.sel__panel li p { font-size: 1.1875rem; max-width: 40ch; }
+@media (min-width: 52em) {
+  .sel { grid-template-columns: minmax(18rem, 1fr) minmax(0, 2.2fr); }
+  .sel__panel li { grid-template-columns: minmax(13rem, 1fr) minmax(0, 1.3fr); gap: 0.4rem 2.5rem; }
+  .sel__panel li p { font-size: 1.1875rem; }
+}
+
+/* Reiter: Nummer als feste Spalte, umbrechender Text bleibt bündig darunter; am Handy etwas kleiner */
+.sel__tab { display: flex; align-items: baseline; padding-right: var(--sp-2); }
+.sel__tab::before { flex: none; }
+@media (max-width: 51.99em) {
+  .sel__tab { font-size: 1.1875rem; padding-block: 1.1rem; line-height: 1.25; }
+  .sel__tab::before { width: 2.25rem; }
+}
+
+/* Preiszahlen kleiner (vorher bis 72 px) */
+.tarife .tarif .tarif__preis b { font-size: clamp(2.25rem, 1.9rem + 1.6vw, 3.25rem); }
+.tarife .tarif .tarif__preis b { font-size: clamp(2rem, 1.7rem + 1vw, 2.75rem); }
+
+/* Fußzeile am Handy: jede Zeile gleich hoch (44 px, wie die Tippflächen der Links), Abstand zur Überschrift überall gleich */
+@media (pointer: coarse) {
+  .footer .footer__gruppe { gap: 0; }
+  .footer .footer__gruppe .footer__label { margin-bottom: 0.75rem; }
+  .footer .footer__gruppe .footer__kanaele { gap: 0; }
+  .footer .footer__gruppe .footer__zeiten { line-height: 2.75rem; }
+  .footer .footer__bottom nav:nth-child(n) ul { row-gap: 0; }
+}
+@media (pointer: coarse) and (min-width: 52em) {
+  /* Desktop-Ansicht am Handy: Linktexte brechen nicht um, sonst geraten die Zeilen aus dem Takt */
+  .footer .footer__bottom a { white-space: nowrap; }
+}
+/* Fußzeile am PC: alle Spalten im gleichen Zeilentakt (2,1 rem), Telefonnummer, Zeiten und Linklisten stehen auf einer Höhe */
+@media (min-width: 52em) and (pointer: fine) {
+  .footer .footer__gruppe { gap: 0; }
+  .footer .footer__gruppe .footer__label,
+  .footer .footer__bottom nav::before { height: 1.5rem; margin: 0 0 0.5rem; line-height: 1.5rem; }
+  .footer .footer__gruppe .footer__kanaele { gap: 0; margin-top: 0; }
+  .footer .footer__gruppe .footer__kanaele a,
+  .footer .footer__kontakt a.footer__tel,
+  .footer .footer__bottom nav a { display: flex; align-items: center; min-height: 2.1rem; white-space: nowrap; line-height: 1.5; }
+  .footer .footer__gruppe .footer__zeiten { line-height: 2.1rem; }
+  .footer .footer__bottom nav ul { row-gap: 0; }
+  .footer .footer__bottom nav:nth-child(n) ul { gap: 0; }
+}
+@media (pointer: coarse) {
+  /* Telefonnummer wie die anderen Links: style.css setzt sie sonst auf inline-block ohne Mindesthöhe */
+  .footer .footer__kontakt a.footer__tel { display: inline-flex; align-items: center; min-height: 2.75rem; }
+}

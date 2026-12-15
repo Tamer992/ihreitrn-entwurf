@@ -1,0 +1,169 @@
+/* Ergänzungen zur Ankatec-CSS für ihreitrn.de */
+.logo__zeichen{color:var(--dunkel);height:2.5rem;width:auto}
+.logo__text{font:700 1.3rem/1 Lato,sans-serif;color:var(--dunkel);letter-spacing:-.2px}
+.logo__text span{color:var(--akzent-text)}
+.fuss .logo__zeichen,.fuss .logo__text{color:#fff}.fuss .logo__text span{color:#f0bd72}
+.fuss .logo__zeichen{height:3.5rem}
+.haken{margin:0 0 1rem}.haken li{position:relative;padding:.35rem 0 .35rem 1.6rem}
+.haken li::before{content:"";position:absolute;left:0;top:.95rem;width:.6rem;height:.35rem;border-left:2px solid var(--akzent);border-bottom:2px solid var(--akzent);transform:rotate(-45deg)}
+.formkarte h3{margin-top:1.25rem}.formkarte h3:first-child{margin-top:0}
+.kontaktwege dd{margin:0}
+.nav__dd--mega .mega__bild{display:block}
+.start__bild picture{position:absolute;inset:0;display:block}
+.start__bild img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%;border-radius:0 0 0 3.5rem}
+.breitbild{width:100%;height:clamp(18rem,39vw,38rem);object-fit:cover;border-radius:1rem}
+.reihe__bild picture{display:block}
+.reihe__bild img{height:auto}
+.breitbild{height:clamp(12rem,21vw,19rem)}
+.reihe__bild img{aspect-ratio:16/10;max-height:22rem}
+@media (min-width:64em){.reihe{gap:4rem;margin-top:3.5rem}.ablauf,.foto{padding-block:3.5rem}}
+.breitbild{height:clamp(14rem,27vw,25rem)}
+.reihe__bild img{aspect-ratio:3/2;max-height:28rem}
+.leistungsliste{list-style:none;margin:1.5rem 0 0;padding:0;display:grid;gap:1rem}
+.leistungsliste li{padding-top:1rem;border-top:1px solid var(--linie)}
+.leistungsliste h3{font-size:1.25rem;margin:0 0 .25rem}.leistungsliste p{margin:0}
+.sprungleiste{margin-top:2.5rem}
+.schichten .reihe:first-child{margin-top:0}
+@media (min-width:64em){
+.schichten--leistungen .reihe{align-items:stretch;margin-top:5rem}
+.schichten--leistungen .reihe__bild,.schichten--leistungen .reihe__bild picture{display:block;height:100%}
+.schichten--leistungen .reihe__bild img{height:100%;min-height:26rem;max-height:none;aspect-ratio:auto;object-fit:cover}
+.schichten--leistungen .reihe>div:not(.reihe__bild){align-self:center}
+}
+.sprungleiste__titel{margin:2.5rem 0 .75rem}.sprungleiste__titel+.sprungleiste{margin-top:0}
+.schichten--leistungen+.schichten--leistungen{padding-top:0}
+@media (min-width:64em){.mega__innen{grid-template-columns:1.25fr 1fr .8fr 1.2fr}.mega__gruppe a{padding:.4rem 0}}
+.sprungzeile{margin:2rem 0 0;font-size:1.25rem;color:var(--auge)}.sprungzeile a{margin-left:1.25rem;font-weight:700;text-decoration:underline;text-underline-offset:.25em}
+/* weitere Seiten */
+.sand{background:var(--sand)}
+.schmal{max-width:52rem;margin-inline:auto}.schmal p{margin:0 0 1rem}
+.schmal__fuss{margin-top:2rem!important;color:var(--auge)}
+.preiskarten{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;max-width:64rem;margin-inline:auto}
+.preiskarte{background:#fff;border-radius:1rem;padding:2.25rem;box-shadow:0 1px .1875rem rgba(0,0,0,.1)}
+.preiskarte .auge{margin-bottom:.75rem}
+.preiskarte__zahl{font-size:3.4rem;font-weight:700;line-height:1.1;margin:0 0 .5rem;color:var(--dunkel)}.preiskarte__zahl span{font-size:1.25rem;font-weight:400;color:var(--auge)}
+.preiskarte dl{margin:1.5rem 0 0}.preiskarte dl>div{display:flex;justify-content:space-between;gap:1rem;padding:.8rem 0;border-top:1px solid var(--linie)}
+.preiskarte dt{color:var(--auge)}.preiskarte dd{margin:0;font-weight:700;text-align:right}
+.preise__note{margin-top:2.5rem}
+.stufen,.beispiele{list-style:none;margin:0;padding:0}
+.stufen li,.beispiele li{display:flex;justify-content:space-between;align-items:baseline;gap:2rem;padding:1.15rem 0;border-top:1px solid var(--linie)}
+.stufen li:last-child,.beispiele li:last-child{border-bottom:1px solid var(--linie)}
+.stufen h3,.beispiele h3{font-size:1.25rem;margin:0 0 .15rem}.stufen p,.beispiele p{margin:0;color:var(--auge);font-size:1.1rem}
+.stufen strong,.beispiele strong{white-space:nowrap;font-size:1.25rem}
+.beispiele__titel{font-size:1.25rem;text-transform:uppercase;color:var(--auge);margin:2.5rem 0 .75rem}
+.infokarten{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.25rem;max-width:80rem}
+.infokarten li{background:#fff;border-radius:1rem;padding:2rem;box-shadow:0 1px .1875rem rgba(0,0,0,.1)}.infokarten h3{margin:0 0 .6rem}.infokarten p{margin:0}
+.sand .infokarten li,.sand .preiskarte{background:#fff}
+.infokarten+.schmal{margin-top:2.5rem}
+.fakten{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;max-width:80rem}
+.fakten li{display:flex;flex-direction:column;gap:.35rem;padding:1.5rem 0;border-top:2px solid var(--dunkel)}.fakten strong{font-size:2rem}.fakten span{color:var(--auge)}
+.gk-fakten{padding-block:1rem 0}
+.schritte3{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;max-width:80rem}
+.schritte3 li{background:#fff;border-radius:1rem;padding:2rem;box-shadow:0 1px .1875rem rgba(0,0,0,.1)}.schritte3 h3{margin:1rem 0 .5rem}.schritte3 p{margin:0}
+.schritte3__nr{display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:50%;background:var(--dunkel);color:#fff;font-weight:700}
+.hinweis{max-width:52rem;margin:2.5rem auto 0;padding:1.25rem 1.5rem;border-left:4px solid var(--akzent);background:#fff;border-radius:0 1rem 1rem 0}
+.rechtstext{padding-top:1rem}.rechtstext__innen{max-width:52rem;margin-inline:auto}
+.rechtstext h2{font-size:1.75rem;margin:2.5rem 0 .75rem}.rechtstext h3{font-size:1.35rem;margin:1.75rem 0 .5rem}
+.rechtstext address{font-style:normal;margin-bottom:1rem}.rechtstext ul{padding-left:1.25rem}.rechtstext a{text-decoration:underline;text-underline-offset:.2em}
+.legal__meta{color:var(--auge);margin-top:2.5rem}
+.seite-kopf .geteilt{margin-bottom:0}
+@media (max-width:63.99em){.preiskarten,.fakten,.schritte3{grid-template-columns:1fr}.preiskarte__zahl{font-size:2.8rem}.stufen li,.beispiele li{flex-direction:column;gap:.35rem}}
+.stufen li>div,.beispiele li>div{flex:1;min-width:0}.stufen p,.beispiele p{text-wrap:wrap;max-width:none}
+.schmal--mitte{text-align:center}.schmal--mitte .knopfreihe{justify-content:center}
+.infokarten,.fakten,.schritte3{max-width:none}
+.portrait-kopf{display:grid;grid-template-columns:1.2fr .8fr;gap:4rem;align-items:end;padding-bottom:0;overflow:hidden;overflow:clip}
+.portrait-kopf__text{align-self:center;padding-bottom:3rem}
+.portrait-kopf__bild{justify-self:end;display:block;width:auto;max-width:100%;height:clamp(22rem,36vw,34rem);object-fit:contain;object-position:right bottom}
+@media (max-width:63.99em){.portrait-kopf{grid-template-columns:1fr;gap:1rem}.portrait-kopf__text{padding-bottom:0}.portrait-kopf__bild{justify-self:center;height:22rem}}
+.portrait-kopf__bild{-webkit-mask-image:linear-gradient(180deg,#000 78%,transparent);mask-image:linear-gradient(180deg,#000 78%,transparent)}
+.portrait-kopf__pic{display:block;justify-self:end;align-self:end;line-height:0}@media (max-width:63.99em){.portrait-kopf__pic{justify-self:center}}
+/* Leistungs-Unterseiten, je Seite ein eigener Aufbau */
+.lp-nr{font-weight:700;color:var(--akzent-text);font-size:1.25rem}
+.lp-split .reihe{margin-top:0}.lp-split h1,.lp-mitte h1,.lp-dunkel h1,.lp-panel h1,.lp-bogen h1{margin:0 0 1rem}
+/* 1 Einrichtung: grosse Nummern */
+.lp-nummern{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 4rem;max-width:80rem}
+.lp-nummern li{display:flex;gap:1.5rem;padding:1.75rem 0;border-top:1px solid var(--linie)}
+.lp-nummern .lp-nr{font-size:2.6rem;line-height:1;min-width:4rem;color:var(--stahl)}
+.lp-nummern h3{margin:0 0 .3rem}.lp-nummern p{margin:0;color:var(--auge)}
+/* 2 Reparatur: Vollbild, Karten ueberlappen */
+.lp-vollbild{background:linear-gradient(90deg,rgba(11,19,33,.88) 20%,rgba(11,19,33,.25)),var(--foto) center/cover;color:#fff;padding:7rem var(--rand) 9rem}
+.lp-vollbild__innen{max-width:38rem}.lp-vollbild h1{color:#fff;font-size:clamp(2.4rem,4vw,3.6rem);margin:0 0 1rem}.lp-vollbild .auge{color:#ffffffb3}.lp-vollbild p{color:#ffffffd9}
+.lp-ueberlapp{margin-top:-6rem;position:relative;padding-top:0}
+.lp-ueberlapp ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.lp-ueberlapp li{background:#fff;border-radius:1rem;padding:2rem;box-shadow:0 1.25rem 3rem rgba(11,19,33,.18)}.lp-ueberlapp h3{margin:1rem 0 .5rem}.lp-ueberlapp p{margin:0}
+/* 3 Optimierung und 10 Betreuung: zentriert, Breitbild */
+.lp-mitte .mitte{margin-bottom:3rem}.lp-mitte .breitbild{display:block}
+.lp-spalten{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:3rem;max-width:80rem}
+.lp-spalten li{border-top:2px solid var(--dunkel);padding-top:1.5rem}.lp-gross{display:block;font-size:5rem;font-weight:700;line-height:1;color:var(--sand);-webkit-text-stroke:1px var(--stahl);margin-bottom:1rem}
+.lp-spalten h3{margin:0 0 .5rem}.lp-spalten p{margin:0}
+/* 4 Daten: dunkel mit rundem Bild */
+.lp-dunkel{background:var(--dunkel);color:#fff;padding:6rem var(--rand)}
+.lp-dunkel__kopf{display:grid;grid-template-columns:1.2fr .8fr;gap:4rem;align-items:center}
+.lp-dunkel h1,.lp-dunkel h3{color:#fff}.lp-dunkel .auge{color:#ffffffb3}.lp-dunkel p{color:#ffffffcc}
+.lp-dunkel__rund{width:min(100%,26rem);aspect-ratio:1;border-radius:50%;overflow:hidden;justify-self:end;border:6px solid #ffffff22}.lp-dunkel__rund img{width:100%;height:100%;object-fit:cover}.lp-dunkel__rund picture{display:contents}
+.lp-dunkel__liste{list-style:none;margin:4rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.lp-dunkel__liste li{border-top:1px solid #ffffff33;padding-top:1.5rem}.lp-dunkel__liste .ico{width:2rem;height:2rem;color:#f0bd72;margin-bottom:1rem;stroke:currentColor;fill:none;stroke-width:2}
+.lp-dunkel__liste h3{margin:0 0 .4rem}.lp-dunkel__liste p{margin:0}
+/* 5 Fernwartung: Zeitleiste */
+.lp-zeit{list-style:none;margin:0 auto;padding:0 0 0 2.5rem;max-width:52rem;border-left:2px solid var(--linie);display:grid;gap:2.5rem}
+.lp-zeit li{position:relative}.lp-zeit li::before{content:"";position:absolute;left:-3.2rem;top:.35rem;width:1.3rem;height:1.3rem;border-radius:50%;background:var(--akzent);border:4px solid var(--grund)}
+.lp-zeit h3{margin:0 0 .3rem}.lp-zeit p{margin:0}
+/* 6 Beratung: Editorial */
+.lp-editorial{display:grid;grid-template-columns:1.3fr .7fr;gap:4rem;align-items:end}
+.lp-editorial h1{font-size:clamp(3rem,6.2vw,6rem);line-height:1.02;margin:0 0 1.5rem}
+.lp-editorial__bild img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:1rem}.lp-editorial__bild{margin-bottom:-2rem}
+.lp-akk{padding-top:4rem}.lp-akk details{background:#fff}
+/* 7 Arbeitsplatz: Foto mit Karte */
+.lp-foto{min-height:34rem;align-items:center}.lp-foto h1{color:#fff;font-size:2.4rem;margin:0 0 1rem}
+/* 8 Netzwerk: Panel */
+.lp-panel{display:grid;grid-template-columns:1fr 1fr;background:var(--dunkel);border-radius:1.25rem;overflow:hidden;color:#fff;min-height:30rem}
+.lp-panel__text{padding:clamp(2rem,5vw,4.5rem);align-self:center}.lp-panel h1{color:#fff}.lp-panel .auge{color:#ffffffb3}.lp-panel p{color:#ffffffcc}
+.lp-panel__bild,.lp-panel__bild picture{display:block;height:100%}.lp-panel__bild img{width:100%;height:100%;object-fit:cover;display:block}
+.lp-defs{display:grid;grid-template-columns:.8fr 1.2fr;gap:4rem}.lp-defs__kopf h2{margin:0}
+.lp-defs dl{margin:0}.lp-defs dl>div{display:grid;grid-template-columns:1fr 1fr;gap:2rem;padding:1.5rem 0;border-top:1px solid var(--linie)}
+.lp-defs dt{font-size:1.5rem;font-weight:700;color:var(--akzent-text)}.lp-defs dd{margin:0}
+/* 9 Sicherheit: Bogenbild, Balken */
+.lp-bogen{display:grid;grid-template-columns:1.2fr .8fr;gap:4rem;align-items:center}
+.lp-bogen__bild img{width:100%;max-height:34rem;aspect-ratio:4/5;object-fit:cover;border-radius:50rem 50rem 1rem 1rem}
+.lp-balken{list-style:none;margin:0 auto;padding:0;display:grid;gap:1rem;max-width:56rem}
+.lp-balken li{background:#fff;border-radius:1rem;padding:1.75rem 2rem;border-left:.5rem solid var(--akzent);box-shadow:0 1px .1875rem rgba(0,0,0,.1)}.lp-balken h3{margin:0 0 .3rem;font-size:1.6rem}.lp-balken p{margin:0}
+/* 10 Betreuung: Stufen */
+.lp-stufen{list-style:none;margin:0 auto;padding:0 0 4rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;align-items:start;max-width:80rem}
+.lp-stufen li{background:#fff;border-radius:1rem;padding:2rem;box-shadow:0 1px .1875rem rgba(0,0,0,.1)}.lp-stufen li:nth-child(2){transform:translateY(2rem)}.lp-stufen li:nth-child(3){transform:translateY(4rem)}
+.lp-stufen .lp-nr{display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:50%;background:var(--dunkel);color:#fff}.lp-stufen h3{margin:1rem 0 .5rem}.lp-stufen p{margin:0}
+/* weiter */
+.lp-weiter{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;padding-block:3rem}
+.lp-weiter a{display:flex;flex-direction:column;gap:.3rem;padding:1.5rem 1.75rem;border:1px solid var(--linie);border-radius:1rem;text-decoration:none;transition:border-color .2s,transform .3s var(--aus)}.lp-weiter a:hover{border-color:var(--akzent);transform:translateY(-.25rem)}
+.lp-weiter span{color:var(--auge);font-size:1.1rem}.lp-weiter strong{font-size:1.35rem}.lp-weiter a:nth-child(2){text-align:center}.lp-weiter a:last-child{text-align:right}
+@media (max-width:63.99em){
+.lp-nummern,.lp-spalten,.lp-dunkel__liste,.lp-ueberlapp ul,.lp-stufen,.lp-weiter,.lp-defs,.lp-defs dl>div{grid-template-columns:1fr}
+.lp-dunkel__kopf,.lp-editorial,.lp-panel,.lp-bogen{grid-template-columns:1fr}.lp-dunkel__rund{justify-self:center;width:min(100%,18rem)}
+.lp-vollbild{padding:4rem var(--rand) 7rem}.lp-ueberlapp{margin-top:-4rem}.lp-stufen li:nth-child(n){transform:none}.lp-stufen{padding-bottom:0}
+.lp-editorial__bild{margin-bottom:0}.lp-panel__bild{height:16rem}.lp-weiter a:nth-child(n){text-align:left}.lp-defs{gap:1.5rem}.lp-defs dl>div{gap:.4rem}
+.lp-zeit{padding-left:1.75rem}.lp-zeit li::before{left:-2.5rem}.lp-bogen__bild img{max-height:24rem}}
+.lp-editorial{align-items:center}.lp-editorial__bild img{max-height:32rem;aspect-ratio:4/5}.lp-editorial__bild{margin-bottom:0}.lp-editorial__bild picture{display:block}
+.preiskarten{justify-content:center}
+/* Einzelleistungen */
+h3 a,dt a{color:inherit;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .3s var(--aus)}h3 a:hover,dt a:hover{background-size:100% 1px}
+.lp-split .auge a,.lp-dunkel .auge a,.lp-mitte .auge a,.lp-editorial .auge a,.lp-foto .auge a,.lp-bogen .auge a{color:inherit;text-decoration:underline;text-underline-offset:.25em}
+.lp-dunkel--schlicht{padding-block:6rem}.lp-dunkel--schlicht>div{max-width:46rem}.lp-dunkel--schlicht h1{font-size:clamp(2.4rem,4vw,3.8rem)}
+.schritte4{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;max-width:none}
+.schritte4 li{background:#fff;border-radius:1rem;padding:2rem;box-shadow:0 1px .1875rem rgba(0,0,0,.1)}.schritte4 h3{margin:1rem 0 .4rem}.schritte4 p{margin:0}
+.lp-spalten--4{grid-template-columns:repeat(4,1fr);max-width:none}
+.lp-geschw{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.25rem}
+.lp-geschw a{display:flex;flex-direction:column;gap:.35rem;height:100%;padding:1.5rem 1.75rem;background:#fff;border-radius:1rem;text-decoration:none;box-shadow:0 1px .1875rem rgba(0,0,0,.1);transition:transform .3s var(--aus),box-shadow .3s}
+.lp-geschw a:hover{transform:translateY(-.25rem);box-shadow:0 1rem 2.5rem rgba(11,19,33,.15)}.lp-geschw strong{font-size:1.25rem}.lp-geschw span{color:var(--auge)}
+@media (max-width:63.99em){.schritte4,.lp-spalten--4{grid-template-columns:1fr}}
+/* Texte der Einzelleistungen */
+.lp-text__raster{display:grid;grid-template-columns:1fr 1.2fr;gap:4rem;max-width:80rem;margin-inline:auto}
+.lp-text .auge{margin-bottom:1.25rem}
+.lp-liste,.lp-machen{list-style:none;margin:0;padding:0}
+.lp-liste li{padding:1rem 0 1rem 1.25rem;border-left:3px solid var(--akzent);margin-bottom:.75rem;background:#fff;border-radius:0 .75rem .75rem 0;padding-right:1.25rem}
+.lp-machen li{display:flex;gap:1.25rem;padding:1rem 0;border-top:1px solid var(--linie)}.lp-machen li:last-child{border-bottom:1px solid var(--linie)}
+.lp-machen .lp-nr{flex:none;display:grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--dunkel);color:#fff;font-size:1.1rem}
+.lp-text__fuss{display:grid;grid-template-columns:1fr 1.2fr;gap:4rem;max-width:80rem;margin:3.5rem auto 0;align-items:start}
+.lp-danach{font-size:1.6rem;line-height:1.35;font-weight:700;margin:0}
+.lp-bereit{margin:0}
+@media (max-width:63.99em){.lp-text__raster,.lp-text__fuss{grid-template-columns:1fr;gap:2rem}.lp-text__fuss{margin-top:2rem}}
+
+.lp-dunkel .lp-nr,.lp-dunkel dt,.lp-dunkel .logo__text span{color:var(--akzent)}

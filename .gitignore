@@ -1,0 +1,11 @@
+# Lokale Claude-Einstellungen, gehoeren nicht ins Repo
+.claude/settings.local.json
+# Bau-Ordner von server/hochladen.py
+_bau/
+__pycache__/
+# Nicht ins öffentliche Repo: Serverzugang, Serverkonfiguration, interne Doku
+.claude/
+README.md
+server/hochladen.*
+server/*.conf
+server/upload-ausschluss.txt

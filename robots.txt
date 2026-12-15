@@ -1,0 +1,58 @@
+# Ihre IT Rhein-Neckar | https://ihreitrn.de
+# Stand 06.11.2026: Suche und KI-Suche erlaubt, reines KI-Training gesperrt.
+
+# Alle Suchmaschinen dürfen die gesamte Website lesen.
+User-agent: *
+Allow: /
+
+# --- KI-Suche und Abrufe auf Nutzerwunsch: erlaubt -------------------------
+
+# ChatGPT-Suche
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+# Siri, Spotlight, Safari
+User-agent: Applebot
+Allow: /
+
+# Bing und Microsoft Copilot
+User-agent: Bingbot
+Allow: /
+
+# Gemini-Training und Gemini-Antworten hängen an diesem einen Token.
+# Bleibt offen, damit die Seite in Gemini vorkommen kann. Google-Suche und
+# KI-Übersicht sind davon laut Google nicht betroffen.
+User-agent: Google-Extended
+Allow: /
+
+# --- Reines KI-Training: gesperrt -----------------------------------------
+# Sperrt nur die Verwendung zum Trainieren von KI-Modellen, nicht die Suche.
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+Sitemap: https://ihreitrn.de/sitemap.xml

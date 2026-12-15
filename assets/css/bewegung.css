@@ -1,0 +1,112 @@
+/* Bewegung-Entwurf 09.11.2026: Startbereich, Seitenköpfe und je Seite eine eigene Bewegung.
+   Lädt nach abschnitte.css. Die Seitenklasse steht am body (seite-start, seite-unternehmen, seite-privat, seite-preise). */
+
+:root { --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1); }
+
+/* Kopfzeile: Logo ohne Untertitel */
+.header .brand__tag { display: none; }
+
+/* Startbereich am Computer: drei Dinge (Überschrift, ein Satz, Kontaktblock).
+   Die Einladung ist dort die Beschriftung des Kontaktblocks, am Handy bleibt sie als Zeile stehen. */
+@media (min-width: 84em), (min-width: 64em) and (hover: hover) and (pointer: fine) {
+  .hero__einladung { display: none; }
+  .hero__kontakt { margin-top: var(--sp-5); }
+  .hero__kontakt-label { font-size: 1.0625rem; font-weight: 600; color: var(--ink); }
+}
+
+/* Startseite unten: Ablauf und Abschluss rücken zusammen */
+.seite-start .section--sunken { padding-block: var(--sp-6); }
+.seite-start .section--sunken .section-head { margin-bottom: var(--sp-4); }
+.seite-start .section--sunken + .section--tight { padding-block: var(--sp-5); }
+.seite-start .section--sunken + .section--tight .abschluss { border-top: 0; padding: 0; }
+
+/* Unternehmen: Bürofoto im Seitenkopf */
+.page-head--foto { border-bottom: 0; }
+@media (min-width: 64em) {
+  .page-head--foto { padding-block: var(--sp-7); }
+  .page-head--foto .split--foto { min-height: 22rem; align-content: center; }
+}
+
+/* Preise und Kontakt: Stundensätze bzw. Kontaktwege gehören zum Seitenkopf */
+:is(.seite-preise, .seite-kontakt) .page-head { border-bottom: 0; padding-bottom: 0; }
+:is(.seite-preise, .seite-kontakt) .page-head + .section { padding-top: var(--sp-5); }
+
+/* Leistungs-Auswahl: Inhalt blendet über, der Bernstein-Strich gleitet zum gewählten Reiter (Lage setzt abschnitte.js) */
+.sel { position: relative; }
+.sel__radio:checked + .sel__tab + .sel__panel { animation: sel-blende 200ms var(--ease-out); }
+@keyframes sel-blende { from { opacity: 0; } }
+@media (min-width: 52em) {
+  .sel.hat-strich .sel__radio:checked + .sel__tab { box-shadow: none; }
+  .sel.hat-strich::after {
+    content: ''; position: absolute; top: 0; left: 0; width: 2px; height: 1px;
+    background: var(--accent); transform-origin: top;
+    transform: translateY(var(--strich-y, 0)) scaleY(var(--strich-h, 0));
+    transition: transform 240ms var(--ease-in-out);
+  }
+}
+
+/* Privatkunden: Inhalte blenden nur ein, nichts verschiebt sich */
+.js .seite-privat .reveal,
+.js .seite-privat .reveal.grid > * { transform: none; transition: opacity 300ms var(--ease-out); }
+
+/* Preise: Zahlen stehen sofort */
+.js .seite-preise .reveal,
+.js .seite-preise .reveal.grid > * { opacity: 1; transform: none; transition: none; }
+
+/* Ortsseiten: die vier Gruppen erscheinen nacheinander, nur per Deckkraft */
+.js .seite-ort .reveal.lg { opacity: 1; transform: none; transition: none; }
+.js .seite-ort .reveal.lg > * { opacity: 0; transition: opacity 300ms var(--ease-out); }
+.js .seite-ort .reveal.lg.is-visible > * { opacity: 1; }
+.js .seite-ort .reveal.lg > :nth-child(2) { transition-delay: 80ms; }
+.js .seite-ort .reveal.lg > :nth-child(3) { transition-delay: 160ms; }
+.js .seite-ort .reveal.lg > :nth-child(n + 4) { transition-delay: 240ms; }
+@media (prefers-reduced-motion: reduce) {
+  .js .seite-ort .reveal.lg > * { opacity: 1; transition-delay: 0s !important; }
+}
+
+/* Über mich: das Porträt blendet beim Laden ein (translate statt transform, damit bestehende Lage-Regeln unberührt bleiben) */
+@media (prefers-reduced-motion: no-preference) {
+  .seite-ueber .portraet-hg { animation: portraet-ein 600ms var(--ease-out) both; }
+}
+@keyframes portraet-ein { from { opacity: 0; translate: 0 10px; } }
+
+/* Startseite: Foto wird von rechts aufgedeckt, Text kommt zeilenweise. Einmal beim Laden. */
+@media (prefers-reduced-motion: no-preference) {
+  .seite-start .hero__bild { animation: bild-auf 700ms var(--ease-out) both; }
+  .seite-start .hero__bild img { animation: bild-ruhe 900ms var(--ease-out) both; }
+  .seite-start .hero__claim,
+  .seite-start .hero__kicker,
+  .seite-start .hero__einladung,
+  .seite-start .hero__kontakt { animation: zeile-ein 300ms var(--ease-out) both; }
+  .seite-start .hero__kicker { animation-delay: 60ms; }
+  .seite-start .hero__einladung,
+  .seite-start .hero__kontakt { animation-delay: 120ms; }
+}
+/* Start bei 55 % statt 100 %: das Foto ist sofort teilweise sichtbar, die Ladezeit-Messung (LCP) wartet nicht auf die Bewegung */
+@keyframes bild-auf { from { clip-path: inset(0 0 0 55%); } to { clip-path: inset(0); } }
+@keyframes bild-ruhe { from { transform: scale(1.04); } }
+@keyframes zeile-ein { from { opacity: 0; transform: translateY(10px); } }
+
+/* Leistungs-Auswahl ruhiger (09.11.2026 abends): keine Nummern, Satz unter dem Namen, nur die Linie oben.
+   Der Bernstein-Strich am gewählten Reiter trägt die Struktur. */
+.sel__tab::before { content: none; }
+.sel__tab { color: var(--ink-muted); }
+.sel__radio:checked + .sel__tab { color: var(--ink); font-weight: 600; }
+.sel__panel li { display: block; padding: 0 0 var(--sp-4); border-bottom: 0; }
+.sel__panel li:first-child { padding-top: 0; }
+.sel__panel li :is(h3, h4) { margin-bottom: 0.35rem; }
+.sel__panel li p { max-width: 45ch; }
+@media (min-width: 52em) {
+  .sel { grid-template-columns: minmax(14rem, 0.8fr) minmax(0, 2fr); border-bottom: 0; }
+  .sel__tab { border-bottom: 0; }
+  .sel__panel { border-left: 0; padding-top: 1.35rem; padding-bottom: 0; }
+}
+
+/* Neue Abschnitte auf Privatkunden und Unternehmen (09.11.2026 abends) */
+.beispiele-satz { margin-top: var(--sp-4); max-width: 52rem; color: var(--ink-muted); }
+/* Unternehmen: Einzelauftrag und Wartungsvertrag nebeneinander, Baustein .tarife der Preise-Seite mit h3 statt h2 */
+.tarife .tarif h3 { font-size: 1.1875rem; font-weight: 500; color: var(--ink-muted); letter-spacing: 0; margin: 0 0 var(--sp-1); }
+.tarife .tarif > p:not([class]) { margin: 0; color: var(--ink-muted); }
+.tarife .tarif .price-list { gap: 0; margin: var(--sp-2) 0 0; }
+.tarife .tarif .price-list li { display: block; padding: 0.8rem 0; border-top: 1px solid var(--line); color: var(--ink-muted); line-height: 1.5; }
+.tarife + .note { margin-top: var(--sp-5); }

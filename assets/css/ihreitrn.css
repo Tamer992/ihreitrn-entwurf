@@ -575,3 +575,6 @@ a[href^="tel:"],a[href^="tel:"] *,a[href*="wa.me"],a[href*="wa.me"] *,.bento__an
 .bento .bento__klein .bento__rd{display:none}
 .bento__bild{margin-top:.5rem}.bento__bild img{object-position:55% 12%}
 }
+/* 20.12.2026 Startseite: alle drei Bilder der Reihen gleich groß (vorher Büromodell 4:3, die anderen 3:2 mit Höhenbegrenzung) */
+.schichten:not(.schichten--leistungen) .reihe__bild img{width:100%;aspect-ratio:3/2;max-height:none;object-fit:cover}
+.schichten:not(.schichten--leistungen) .reihe__bild img[src*="buero-modell"]{object-position:center 65%}

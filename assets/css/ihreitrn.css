@@ -556,3 +556,13 @@ a[href^="tel:"],a[href^="tel:"] *,a[href*="wa.me"],a[href*="wa.me"] *,.bento__an
 /* 20.12.2026 Tamer: Google-Bewertungen in der Kachel „Vor Ort“, springt zu „Das sagen Kunden auf Google“ */
 .bento__klein .bento__gb{gap:.4rem;padding:0 1rem 0 .85rem;white-space:nowrap}
 .bento__stern{color:var(--akzent-tief);font-size:1.05em;line-height:1}
+/* 20.12.2026 Tamer: Kacheln „Vor Ort“ und „Fernwartung“ auch am Handy (hebt die Ausblendung vom 18.12. auf).
+   Kompakt untereinander: Zeichen links, Titel und Text rechts, Knopf darunter. Ort-Zeile im Startbereich bleibt aus. */
+@media (max-width:63.99em){
+.bento .bento__klein{display:grid;grid-template-columns:2.25rem 1fr;column-gap:.9rem;row-gap:.3rem;align-items:start;padding:1.25rem 1.25rem 1.35rem;border-radius:1.25rem}
+.bento .bento__klein:nth-child(3){box-shadow:inset 0 0 0 1px #e3e2dd,0 1px 2px rgba(29,29,31,.04)}
+.bento__klein .ico{grid-row:1 / span 3;width:1.75rem;height:1.75rem;margin:.1rem 0 0}
+.bento .bento__klein h2{font-size:17px;line-height:1.3}
+.bento .bento__klein p{font-size:15px;line-height:1.5}
+.bento .bento__klein .bento__rd{grid-column:2;justify-self:start;margin-top:.6rem;height:44px;font-size:15px}
+}

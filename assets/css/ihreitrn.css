@@ -371,14 +371,6 @@ background:radial-gradient(130% 95% at 0% 0%,#fff 0%,rgba(255,255,255,0) 55%),li
 /* 18.12.2026 SEO Stufe 1: vierte Fußspalte „Für Betriebe“, Preis als Wort, Cookie-Banner für GA4 */
 @media (min-width:861px){.fuss__raster{grid-template-columns:1fr 1fr 1.2fr 1.6fr}.fuss ul.orte{columns:2}.lp-geschw--3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .preiskarte__zahl--wort{font-size:2.4rem}
-.zustimmung{position:fixed;z-index:60;left:1rem;bottom:1rem;max-width:32rem;display:grid;gap:1rem;padding:1.25rem 1.4rem;background:#fff;color:var(--dunkel);border:1px solid var(--linie);border-radius:1rem;box-shadow:0 1rem 2.5rem -1rem rgba(19,20,22,.28);font-size:1rem;line-height:1.5}
-.zustimmung[hidden]{display:none}
-.zustimmung p{margin:0}.zustimmung a{color:inherit}
-.zustimmung__knoepfe{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
-.zustimmung .knopf{font-size:1.05rem;min-height:2.9rem;padding:0 1rem}
-.zustimmung .knopf:active{transform:scale(.97)}
-@media (prefers-reduced-motion:no-preference){.zustimmung{animation:zustimmung-ein .24s var(--aus)}@keyframes zustimmung-ein{from{opacity:0;transform:translateY(.5rem)}}}
-@media (max-width:560px){.zustimmung{left:.75rem;right:.75rem;bottom:max(.75rem,env(safe-area-inset-bottom));max-width:none}.mit-zustimmung .schnell{visibility:hidden}}
 
 /* Handy und Tablet: Startbereich ohne Kachelstapel (Tamer 18.12.2026) */
 @media (max-width:63.99em){

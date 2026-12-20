@@ -143,7 +143,7 @@ Andere Orte auf Anfrage.
 - Kunden sollten zum Termin ihre Zugangsdaten bereithalten (E-Mail-Adresse und
   Passwort, WLAN-Schlüssel, Zugangsdaten des Internetanbieters, Apple-ID oder
   Google-Konto). Diese Daten werden weder notiert noch gespeichert.
-- Google Analytics läuft nur nach ausdrücklicher Zustimmung im Cookie-Banner.
+- Die Website setzt keine Cookies und nutzt keine Besucherzählung (kein Google Analytics).
   Anfragen gehen per Telefon, WhatsApp, E-Mail oder über das Anfrageformular.
 - Das Google-Unternehmensprofil (Servicegebiet) steht unter
   https://maps.app.goo.gl/spW1dCPhDA7jZJMp9

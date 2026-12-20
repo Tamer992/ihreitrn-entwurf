@@ -566,3 +566,10 @@ a[href^="tel:"],a[href^="tel:"] *,a[href*="wa.me"],a[href*="wa.me"] *,.bento__an
 .bento .bento__klein p{font-size:15px;line-height:1.5}
 .bento .bento__klein .bento__rd{grid-column:2;justify-self:start;margin-top:.6rem;height:44px;font-size:15px}
 }
+/* 20.12.2026 Tamer: Porträt auf Über mich wirkte klein und zu weit rechts. Größer, in seiner Spalte mittig,
+   steht unten auf der Kante des Abschnitts statt darüber zu schweben. Handy unverändert. */
+@media (min-width:64em){
+.raum.portrait-kopf{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:3rem;padding-bottom:0;min-height:clamp(520px,44vw,780px)}
+.portrait-kopf__pic{justify-self:center}
+.portrait-kopf__bild{height:clamp(460px,38vw,700px);object-position:center bottom}
+}

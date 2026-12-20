@@ -524,22 +524,32 @@ a[href^="tel:"],a[href^="tel:"] *,a[href*="wa.me"],a[href*="wa.me"] *,.bento__an
 }
 /* RustDesk-Knopf auf dunkler Karte: heller Rand */
 .foto__karte .knopf--rand{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px #ffffffb3}
-/* 20.12.2026 Tamer: dunkle Anrufkachel passte nicht zur hellen Seite. Jetzt wie die übrigen Kacheln: weiß, feine Kante,
-   dunkle Schrift, WhatsApp als Silberknopf wie die übrigen Knöpfe. Handy-Fassung bleibt unverändert. */
+/* 20.12.2026 Tamer: Anrufkachel spricht jetzt dieselbe Sprache wie die Nachbarkacheln (Vor Ort, Fernwartung):
+   gleiches Polster, goldenes Zeichen oben, Titel und Grautext in denselben Größen, gleiches Anheben beim Darüberfahren.
+   Nummer als einziges großes Element, QR rechts auf gleicher Höhe. Handy bleibt unverändert. */
 @media (min-width:64em){
-.bento__kontakt{background:#fff;color:var(--tinte);box-shadow:inset 0 0 0 1px #e3e2dd,0 1px 2px rgba(29,29,31,.04);padding:1.75rem 2rem}
+.bento__kontakt{background:linear-gradient(150deg,#f3f4f6 0%,#e1e4e8 100%);color:var(--tinte);box-shadow:inset 0 0 0 1px rgba(29,29,31,.06);padding:1.75rem;align-items:stretch;transition:transform .2s ease,box-shadow .2s ease}
 .bento__kontakt::after{display:none}
-.bento__kontakt .bento__titel{color:#6e6e73;font-size:.9375rem;font-weight:400;letter-spacing:0}
-.bento__nummer{color:var(--tinte);font-size:clamp(2rem,2.5vw,2.6rem);font-weight:400;letter-spacing:-.02em;transition:opacity .2s ease}
-.bento__kontakt p{color:#6e6e73;font-size:1rem}
-.bento__kontakt p .ico{color:#6e6e73}
-.bento__wa,.bento__anruf .bento__wa{width:auto;height:2.5rem;padding:0 1.1rem 0 .95rem;margin-top:.6rem;display:inline-flex;gap:.5rem;align-items:center;justify-self:start;align-self:flex-start;border-radius:999px;background:var(--silber);box-shadow:var(--silber-kante);color:var(--tinte);font-size:.9375rem;font-weight:400;text-decoration:none}
+.bento__anruf{display:flex;flex-direction:column;gap:.5rem;flex:1}
+.bento__anruf::before{content:"";width:2rem;height:2rem;margin-bottom:.5rem;background:var(--akzent-tief);-webkit-mask:var(--tel-ico) center/contain no-repeat;mask:var(--tel-ico) center/contain no-repeat;
+ --tel-ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z'/%3E%3C/svg%3E")}
+.bento__kontakt .bento__titel{color:var(--tinte);font-size:1.3rem;font-weight:700;letter-spacing:-.01em}
+.bento__nummer{color:var(--tinte);font-size:1.125rem;font-weight:400;letter-spacing:0;line-height:1.4;text-decoration:none;transition:opacity .2s ease}
+.bento__kontakt p{display:block;color:var(--auge);font-size:1.125rem;margin:0}
+.bento__kontakt p .ico{display:none}
+.bento__wa,.bento__anruf .bento__wa{width:auto;height:2.5rem;padding:0 1.1rem 0 .95rem;margin-top:auto;display:inline-flex;gap:.5rem;align-items:center;align-self:flex-start;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px rgba(29,29,31,.14);color:var(--tinte);font-size:1rem;font-weight:400;text-decoration:none;transition:transform .16s var(--aus),background-color .2s ease}
 .bento__wa .nur-handy{display:inline;font-weight:400}
-.bento__wa .wa-logo{width:1.25rem;height:1.25rem}
-.bento__qr img{padding:0;border-radius:0}
-.bento__qr figcaption{color:#6e6e73;font-size:.875rem}
+.bento__wa .wa-logo{width:1.2rem;height:1.2rem}
+.bento__qr{align-self:center;gap:.6rem}
+.bento__qr img{width:6.5rem;height:6.5rem;padding:.45rem;background:#fff;border-radius:.75rem}
+.bento__qr figcaption{color:var(--auge);font-size:.9375rem}
 }
 @media (min-width:64em) and (hover:hover) and (pointer:fine){
-.bento__nummer:hover{text-decoration:none;opacity:.7}
-.bento__wa:hover,.bento__anruf .bento__wa:hover{background:var(--silber-hover)}
+.bento__kontakt:hover{transform:translateY(-.125rem);box-shadow:0 .75rem 1.75rem -1rem rgba(19,20,22,.3)}
+.bento__nummer:hover{text-decoration:none;opacity:.65}
+.bento__wa:hover,.bento__anruf .bento__wa:hover{background:#f7f8f9}
 }
+/* 20.12.2026 Tamer: kleiner RustDesk-Knopf in der Fernwartungs-Kachel, gleiche Form wie der WhatsApp-Knopf der Anrufkachel */
+.bento__klein .bento__rd{display:inline-flex;align-items:center;align-self:flex-start;height:2.5rem;margin-top:auto;padding:0 1.1rem;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px rgba(29,29,31,.14);color:var(--tinte);font-size:1rem;font-weight:400;text-decoration:none;transition:transform .16s var(--aus),background-color .2s ease}
+.bento__rd:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.bento__rd:hover{background:#f7f8f9}}

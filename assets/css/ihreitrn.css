@@ -505,3 +505,5 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .schnell .schnell__weg:active{opacity:.85}
 /* Fortschrittsbalken im Formular: dunkel wie die Schrift statt Orange */
 .mehrstufig__balken span{background:var(--tinte)}
+/* 20.12.2026 Tamer: Schattierungen am Silberknopf wirken nach KI. Flaches Silber, kein Verlauf, kein Schatten, nur feine Kante. */
+:root{--silber:#e4e6e9;--silber-hover:#d8dbdf;--silber-kante:inset 0 0 0 1px rgba(29,29,31,.2)}

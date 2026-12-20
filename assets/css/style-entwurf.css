@@ -1,0 +1,1589 @@
+/* ==========================================================================
+   Ihre IT Rhein-Neckar: Stylesheet
+
+   Farben und Schriften stammen unverändert aus dem Logo:
+   Navy #0F1B2D · Bernstein #E8A33D · Schiefer #495568
+   Space Grotesk (Wortmarke, Überschriften) · IBM Plex Mono (Claim, Labels)
+   Inter (Fließtext, bewusst eine gut lesbare Grotesk für lange Texte)
+
+   Aufbau:  1 Schriften · 2 Design-Tokens · 3 Basis · 4 Layout · 5 Kopfzeile
+            6 Buttons · 7 Komponenten · 8 Bilder · 9 Seitenabschnitte
+            10 Fußzeile · 11 Mobile-Kontaktleiste · 12 Bewegung · 13 Druck
+   ========================================================================== */
+
+/* 1. SCHRIFTEN (selbst gehostet, keine externen Anfragen) ================= */
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('../fonts/inter-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191,
+    U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('../fonts/inter-latin-ext-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url('../fonts/space-grotesk-latin-wght-normal.woff2') format('woff2-variations');
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url('../fonts/ibm-plex-mono-latin-600-normal.woff2') format('woff2');
+}
+
+/* 2. DESIGN-TOKENS ======================================================= */
+
+:root {
+  color-scheme: light;
+
+  --bg:            #ffffff;
+  --bg-sunken:     #f5f6f9;
+  --bg-raised:     #ffffff;
+  --ink:           #0f1b2d;
+  --ink-muted:     #495568;
+  --ink-subtle:    #586177;
+  --accent:        #e8a33d;
+  --accent-hover:  #d9942c;
+  --accent-ink:    #0f1b2d;
+  --accent-text:   #8a5a12;
+  --accent-wash:   rgba(232, 163, 61, 0.14);
+  --line:          #e3e7ed;
+  --line-strong:   #ccd3dd;
+  --shadow-sm:     0 1px 2px rgba(15, 27, 45, 0.05);
+  --shadow-md:     0 14px 34px -14px rgba(15, 27, 45, 0.24);
+  --overlay:       rgba(255, 255, 255, 0.9);
+  --img-tint:      rgba(15, 27, 45, 0.05);
+
+  --font-brand: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
+  --font-sans:  'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI Variable Text',
+                'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono:  'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+
+  /* Grundschrift bewusst bei 19–20 px statt der üblichen 16 px:
+     Die Seite richtet sich auch an ältere Leserinnen und Leser. */
+  --step--1: clamp(0.9375rem, 0.91rem + 0.12vw, 1rem);
+  --step-0:  clamp(1.1875rem, 1.15rem + 0.18vw, 1.25rem);
+  --step-1:  clamp(1.3125rem, 1.25rem + 0.3vw, 1.4375rem);
+  --step-2:  clamp(1.4375rem, 1.34rem + 0.5vw, 1.6875rem);
+  --step-3:  clamp(1.625rem, 1.44rem + 0.92vw, 2.125rem);
+  --step-4:  clamp(1.9rem, 1.6rem + 1.5vw, 2.7rem);
+  --step-5:  clamp(2.2rem, 1.78rem + 2.1vw, 3.3rem);
+
+  --sp-1: 0.5rem;
+  --sp-2: 1rem;
+  --sp-3: 1.5rem;
+  --sp-4: 2rem;
+  --sp-5: 3rem;
+  --sp-6: 4rem;
+  --sp-7: 5.5rem;
+  --sp-8: 7.5rem;
+
+  --wrap: 74rem;
+  --measure: 66ch;
+  --radius: 10px;
+  --radius-lg: 16px;
+  --header-h: 5.25rem;
+
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --dur: 220ms;
+}
+
+/* Dunkle Werte, einmal formuliert, zweimal angewendet:
+   automatisch nach Systemeinstellung und manuell über den Umschalter. */
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg:           #0b111b;
+    --bg-sunken:    #101825;
+    --bg-raised:    #131c2b;
+    --ink:          #eef2f8;
+    --ink-muted:    #ccd5e2;
+    --ink-subtle:   #a5b0c2;
+    --accent:       #e8a33d;
+    --accent-hover: #f0b45f;
+    --accent-ink:   #0f1b2d;
+    --accent-text:  #f0bd72;
+    --accent-wash:  rgba(232, 163, 61, 0.16);
+    --line:         #222c3c;
+    --line-strong:  #35425a;
+    --shadow-sm:    0 1px 2px rgba(0, 0, 0, 0.45);
+    --shadow-md:    0 14px 34px -14px rgba(0, 0, 0, 0.75);
+    --overlay:      rgba(11, 17, 27, 0.9);
+    --img-tint:     rgba(255, 255, 255, 0.05);
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg:           #0b111b;
+  --bg-sunken:    #101825;
+  --bg-raised:    #131c2b;
+  --ink:          #eef2f8;
+  --ink-muted:    #ccd5e2;
+  --ink-subtle:   #a5b0c2;
+  --accent:       #e8a33d;
+  --accent-hover: #f0b45f;
+  --accent-ink:   #0f1b2d;
+  --accent-text:  #f0bd72;
+  --accent-wash:  rgba(232, 163, 61, 0.16);
+  --line:         #222c3c;
+  --line-strong:  #35425a;
+  --shadow-sm:    0 1px 2px rgba(0, 0, 0, 0.45);
+  --shadow-md:    0 14px 34px -14px rgba(0, 0, 0, 0.75);
+  --overlay:      rgba(11, 17, 27, 0.9);
+  --img-tint:     rgba(255, 255, 255, 0.05);
+}
+
+/* 3. BASIS =============================================================== */
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 1rem);
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--step-0);
+  line-height: 1.7;
+  font-feature-settings: 'cv05' 1, 'cv11' 1, 'ss01' 1;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* "antialiased" macht Schrift auf Apple-Geräten dünner. Auf hellem Grund wirkt
+   das sauber, auf dunklem Grund lässt es hellen Text ausgewaschen aussehen.
+   Im Dunkelmodus deshalb die normale, etwas kräftigere Darstellung. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) body { -webkit-font-smoothing: auto; }
+}
+
+:root[data-theme='dark'] body { -webkit-font-smoothing: auto; }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-brand);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+/* Lange deutsche Komposita ("Datenschutzerklärung") passen auf sehr schmalen
+   Geräten nicht in eine Zeile. Dort wird sauber getrennt statt abgeschnitten. */
+@media (max-width: 26em) {
+  h1, h2, h3 { hyphens: auto; }
+}
+
+h1 { font-size: var(--step-5); letter-spacing: -0.028em; }
+h2 { font-size: var(--step-4); letter-spacing: -0.025em; }
+h3 { font-size: var(--step-2); }
+h4 { font-size: var(--step-1); }
+
+p, li { text-wrap: pretty; }
+
+a {
+  color: inherit;
+  text-decoration-color: color-mix(in srgb, currentColor 34%, transparent);
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+  transition: color var(--dur) var(--ease),
+              text-decoration-color var(--dur) var(--ease);
+}
+
+a:hover { color: var(--accent-text); text-decoration-color: currentColor; }
+
+:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+img, svg { display: block; max-width: 100%; height: auto; }
+
+::selection { background: var(--accent); color: var(--accent-ink); }
+
+.skip-link {
+  position: absolute;
+  left: var(--sp-2);
+  top: -100px;
+  z-index: 200;
+  padding: 0.75rem 1.25rem;
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: var(--radius);
+  font-weight: 600;
+  text-decoration: none;
+  transition: top 160ms var(--ease);
+}
+
+.skip-link:focus { top: var(--sp-2); color: var(--bg); }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* 4. LAYOUT ============================================================== */
+
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: var(--sp-3);
+}
+
+@media (min-width: 48em) {
+  .wrap { padding-inline: var(--sp-4); }
+}
+
+.section { padding-block: var(--sp-7); }
+.section--tight { padding-block: var(--sp-6); }
+.section--sunken { background: var(--bg-sunken); }
+
+/* Abschnitte weit unterhalb des sichtbaren Bereichs werden beim Laden nicht
+   ausgemessen und nicht gezeichnet, sondern erst beim Heranscrollen. Das kürzt
+   die Arbeit beim Seitenaufbau spürbar, was vor allem auf Handys zählt.
+   Die ersten beiden Abschnitte bleiben ausgenommen, sie sind sofort sichtbar.
+   "auto" bei contain-intrinsic-size lässt den Browser die einmal gemessene
+   Höhe behalten, damit die Bildlaufleiste nicht springt. */
+@supports (content-visibility: auto) {
+  main > section:nth-of-type(n + 3) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 600px;
+  }
+}
+
+.section + .section--sunken,
+.section--sunken + .section { border-top: 1px solid var(--line); }
+
+.lede {
+  font-size: var(--step-1);
+  color: var(--ink-muted);
+  max-width: var(--measure);
+  line-height: 1.6;
+}
+
+.prose { max-width: var(--measure); }
+.prose > * + * { margin-top: var(--sp-2); }
+.prose h2 { margin-top: var(--sp-5); }
+.prose h3 { margin-top: var(--sp-4); }
+.prose p { color: var(--ink-muted); }
+.prose strong { color: var(--ink); font-weight: 600; }
+
+.prose ul { padding-left: 1.15rem; color: var(--ink-muted); }
+.prose li + li { margin-top: 0.4rem; }
+.prose li::marker { color: var(--accent); }
+
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+  margin-bottom: var(--sp-2);
+}
+
+.section-head { max-width: 48rem; margin-bottom: var(--sp-5); }
+.section-head p { margin-top: var(--sp-2); color: var(--ink-muted); font-size: var(--step-1); }
+
+/* 5. KOPFZEILE =========================================================== */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg);
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+
+/* Die Milchglas-Wirkung kostet auf Handys spürbar Rechenzeit: Kopfzeile und
+   Kontaktleiste liegen dauerhaft im Bild und müssen bei jedem Scrollschritt
+   neu weichgezeichnet werden. Da die Fläche ohnehin zu 90 % deckend ist,
+   fällt der Unterschied kaum auf. Deshalb gibt es sie erst ab Tabletbreite,
+   wo genügend Leistung vorhanden ist. */
+@media (min-width: 48em) {
+  .header {
+    background: var(--overlay);
+    backdrop-filter: saturate(180%) blur(14px);
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+  }
+}
+
+.header.is-stuck {
+  border-bottom-color: var(--line);
+  box-shadow: var(--shadow-sm);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  min-height: var(--header-h);
+}
+
+/* Wortmarke: Zeichen, Schrift und Farben wie in assets/img/logo.svg */
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.brand:hover { color: inherit; }
+
+.brand__mark {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  color: var(--ink);
+}
+
+.brand__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  line-height: 1.05;
+}
+
+.brand__name {
+  font-family: var(--font-brand);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.018em;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.brand__name span { color: var(--accent); }
+
+.brand__tag {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--ink-subtle);
+  line-height: 1.35;
+}
+
+@media (max-width: 34em) {
+  .brand__tag { font-size: 0.6875rem; letter-spacing: 0.07em; }
+}
+
+/* Auf schmalen Handys muss neben der Wortmarke noch der Menü-Knopf passen.
+   Der Claim bleibt sichtbar und darf dafür zweizeilig umbrechen. Die
+   Trennpunkte hängen im HTML per geschütztem Leerzeichen am Wort davor,
+   damit nie ein „·“ allein am Zeilenanfang steht. */
+@media (max-width: 30em) {
+  .wrap { padding-inline: var(--sp-2); }
+  .header__inner { gap: var(--sp-2); }
+  /* Die Wortmarke darf hier schrumpfen, sonst schiebt der Claim den
+     Menü-Knopf aus dem Bild, statt selbst umzubrechen. */
+  .header .brand { flex-shrink: 1; min-width: 0; gap: 0.5rem; }
+  .header .brand__text { min-width: 0; }
+  .brand__mark { width: 34px; height: 34px; }
+  .brand__name { font-size: 1rem; }
+  .header .brand__tag { font-size: 0.625rem; letter-spacing: 0.05em; }
+}
+
+/* Ganz schmale Geräte: Der Name rückt zweizeilig untereinander, so wie in
+   der Logovorlage. Das spart die Breite, die der Menü-Button braucht. */
+@media (max-width: 23em) {
+  .brand__name { white-space: normal; line-height: 1.08; }
+  .brand__name span { display: block; }
+  .callbar { padding-inline: var(--sp-1); }
+  .callbar .btn { font-size: 1rem; padding-inline: 0.5rem; }
+}
+
+/* Die Kopfzeile bekommt einen eigenen, breiteren Rahmen als der Textkörper.
+   Sechs Menüpunkte, Wortmarke und Telefonknopf passen sonst nicht nebeneinander.
+   Der Fließtext bleibt bei seinen 1184px, weil längere Zeilen schlechter zu
+   lesen wären. Sichtbar ist der Unterschied als etwas weiter außen sitzende
+   Kopfzeile, wie sie viele Seiten ohnehin haben. */
+.header .wrap { max-width: 84rem; }
+
+/* Navigation */
+
+/* Seit die Geschäftskunden-Seite dazugekommen ist, stehen sechs Menüpunkte
+   nebeneinander. Zusammen mit Wortmarke und Telefonknopf brauchen sie mehr
+   Platz als vorher, deshalb erscheint die Leiste erst ab 84em statt ab 70em.
+   Darunter übernimmt das Menü hinter dem Burger-Knopf, unverändert
+   vollständig, plus die feste Kontaktleiste am unteren Rand. */
+.nav { display: none; }
+
+.nav__list {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+}
+
+.nav__link {
+  position: relative;
+  font-size: 1.1875rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--ink-muted);
+  text-decoration: none;
+  white-space: nowrap;
+  padding-block: 0.45rem;
+}
+
+.nav__link::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur) var(--ease);
+}
+
+.nav__link:hover { color: var(--ink); }
+.nav__link:hover::after { transform: scaleX(1); }
+
+/* Fokus zeigt denselben Unterstrich wie das Überfahren, nur kräftiger und im
+   dunkleren Bernstein. Der allgemeine Fokusrahmen weiter oben ergäbe hier
+   einen abgerundeten Kasten neben dem Strich, also zwei Markierungen für
+   denselben Zustand. Der Strich erfüllt den nötigen Kontrast allein. */
+.nav__link:focus-visible {
+  outline: none;
+  color: var(--ink);
+}
+
+.nav__link:focus-visible::after {
+  transform: scaleX(1);
+  height: 3px;
+  background: var(--accent-text);
+}
+
+.nav__link[aria-current='page'] { color: var(--ink); font-weight: 600; }
+.nav__link[aria-current='page']::after { transform: scaleX(1); }
+
+.header__actions { display: flex; align-items: center; gap: var(--sp-1); }
+
+/* Höhere Spezifität als .btn, damit der Telefon-Button auf dem Handy
+   wirklich verborgen bleibt und den Menü-Button nicht verdrängt. */
+.header__actions .header__cta { display: none; }
+
+@media (min-width: 84em) {
+  .nav { display: block; }
+  .header__actions .header__cta { display: inline-flex; }
+}
+
+/* Umschalter hell / dunkel, ohne JavaScript wirkungslos, deshalb verborgen */
+
+.theme-toggle { display: none; }
+
+.js .theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease),
+              color var(--dur) var(--ease);
+}
+
+.theme-toggle:hover { border-color: var(--line-strong); background: var(--bg-sunken); color: var(--ink); }
+.theme-toggle svg { width: 21px; height: 21px; }
+
+.theme-toggle .icon-moon { display: none; }
+:root[data-theme='dark'] .theme-toggle .icon-sun { display: none; }
+:root[data-theme='dark'] .theme-toggle .icon-moon { display: block; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .theme-toggle .icon-sun { display: none; }
+  :root:not([data-theme='light']) .theme-toggle .icon-moon { display: block; }
+}
+
+/* Burger */
+
+.burger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease);
+}
+
+.burger:hover { border-color: var(--line-strong); background: var(--bg-sunken); }
+
+.burger__bars { display: block; width: 20px; height: 12px; position: relative; }
+
+.burger__bars::before,
+.burger__bars::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform 260ms var(--ease);
+}
+
+.burger__bars::before { top: 0; }
+.burger__bars::after { bottom: 0; }
+
+.burger[aria-expanded='true'] .burger__bars::before { transform: translateY(5.25px) rotate(45deg); }
+.burger[aria-expanded='true'] .burger__bars::after  { transform: translateY(-5.25px) rotate(-45deg); }
+
+@media (min-width: 84em) {
+  .burger { display: none; }
+}
+
+/* Etwas kompaktere Knöpfe auf schmalen Handys, das schafft den Platz, den
+   der zweizeilige Claim in der Wortmarke braucht. Steht bewusst hier
+   unten, damit es die Grundgrößen weiter oben überschreibt. */
+@media (max-width: 30em) {
+  .js .theme-toggle, .burger { width: 44px; height: 44px; }
+}
+
+/* Mobile-Menü */
+
+.mobile-nav {
+  position: fixed;
+  inset: var(--header-h) 0 0;
+  z-index: 99;
+  background: var(--bg);
+  padding: var(--sp-4) var(--sp-3) var(--sp-6);
+  overflow-y: auto;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity 200ms var(--ease), transform 200ms var(--ease), visibility 200ms;
+}
+
+.mobile-nav.is-open { opacity: 1; visibility: visible; transform: none; }
+
+.mobile-nav__list { list-style: none; padding: 0; }
+
+.mobile-nav__list a {
+  display: block;
+  padding: var(--sp-2) 0;
+  font-family: var(--font-brand);
+  font-size: var(--step-2);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.mobile-nav__list a[aria-current='page'] { color: var(--accent-text); }
+
+.mobile-nav__foot { margin-top: var(--sp-4); display: grid; gap: var(--sp-2); }
+
+body.is-locked { overflow: hidden; }
+
+@media (min-width: 84em) {
+  .mobile-nav { display: none; }
+}
+
+/* 6. BUTTONS ============================================================= */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.75rem 1.375rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  font: inherit;
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease),
+              color var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+
+.btn:active { transform: translateY(1px); }
+.btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+.btn--primary { background: var(--accent); color: var(--accent-ink); }
+.btn--primary:hover { background: var(--accent-hover); color: var(--accent-ink); }
+
+.btn--ghost { border-color: var(--line-strong); color: var(--ink); background: var(--bg-raised); }
+.btn--ghost:hover { border-color: var(--ink-subtle); color: var(--ink); background: var(--bg-sunken); }
+
+.btn--solid { background: var(--ink); color: var(--bg); }
+.btn--solid:hover { background: var(--ink-muted); color: var(--bg); }
+
+.btn--sm { min-height: 46px; padding: 0.5rem 1.05rem; font-size: 1.0625rem; }
+.btn--block { width: 100%; }
+
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+
+.arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
+  font-size: 1.0625rem;
+  color: var(--accent-text);
+  text-decoration: none;
+}
+
+.arrow-link::after { content: '→'; transition: transform var(--dur) var(--ease); }
+.arrow-link:hover::after { transform: translateX(4px); }
+
+/* 7. KOMPONENTEN ========================================================= */
+
+.grid { display: grid; gap: var(--sp-3); }
+
+@media (min-width: 40em) {
+  .grid--2 { grid-template-columns: repeat(2, 1fr); }
+  .grid--3 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 64em) {
+  .grid--3 { grid-template-columns: repeat(3, 1fr); }
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: var(--sp-3);
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+
+/* Bernsteinfarbene Oberkante, die beim Zeigen aufzieht. Ersetzt die frühere
+   Nummerierung 01–06: Leistungen sind keine Reihenfolge, Zahlen suggerierten das. */
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 300ms var(--ease);
+}
+
+.card__icon { color: var(--accent); margin-bottom: var(--sp-2); }
+.card__icon svg { width: 26px; height: 26px; }
+
+.card h3 { margin-bottom: 0.4rem; font-size: var(--step-1); }
+.card p { color: var(--ink-muted); font-size: 1.125rem; line-height: 1.6; }
+.card .arrow-link { margin-top: auto; padding-top: var(--sp-2); }
+
+a.card { text-decoration: none; }
+
+a.card:hover,
+.card--hover:hover {
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-md);
+  color: inherit;
+}
+
+a.card:hover::before,
+.card--hover:hover::before { transform: scaleX(1); }
+
+/* Leistungsgruppe */
+
+.service-group {
+  display: grid;
+  gap: var(--sp-3);
+  padding-block: var(--sp-5);
+  border-top: 1px solid var(--line);
+}
+
+.service-group:last-child { border-bottom: 1px solid var(--line); }
+
+@media (min-width: 56em) {
+  .service-group { grid-template-columns: 20rem 1fr; gap: var(--sp-5); }
+  .service-group__head { position: sticky; top: calc(var(--header-h) + var(--sp-3)); align-self: start; }
+}
+
+.service-group__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius);
+  background: var(--accent-wash);
+  color: var(--accent-text);
+  margin-bottom: var(--sp-2);
+}
+
+.service-group__icon svg { width: 22px; height: 22px; }
+
+.service-group__head h2 { font-size: var(--step-3); margin-bottom: 0.75rem; }
+.service-group__head p { color: var(--ink-muted); font-size: 1.125rem; }
+.service-group__head .media { margin-top: var(--sp-3); }
+
+.service-list { list-style: none; padding: 0; display: grid; gap: 0; }
+
+.service-item {
+  display: grid;
+  grid-template-columns: 1.5rem 1fr;
+  gap: 0.875rem;
+  padding-block: var(--sp-2);
+  border-bottom: 1px solid var(--line);
+}
+
+.service-item:last-child { border-bottom: 0; }
+
+.service-item__icon { color: var(--accent); margin-top: 0.35rem; }
+.service-item__icon svg { width: 18px; height: 18px; }
+
+.service-item h3 { font-size: var(--step-0); font-weight: 700; margin-bottom: 0.2rem; letter-spacing: -0.012em; }
+.service-item p { color: var(--ink-muted); font-size: 1.0625rem; line-height: 1.6; }
+
+/* Schrittfolge */
+
+.steps { counter-reset: step; display: grid; gap: var(--sp-3); }
+
+@media (min-width: 52em) {
+  .steps { grid-template-columns: repeat(3, 1fr); gap: var(--sp-4); }
+}
+
+.step { counter-increment: step; padding-top: var(--sp-3); border-top: 2px solid var(--accent); }
+
+.step::before {
+  content: counter(step, decimal-leading-zero);
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--accent-text);
+  margin-bottom: 0.75rem;
+}
+
+.step h3 { font-size: var(--step-1); margin-bottom: 0.4rem; }
+.step p { color: var(--ink-muted); font-size: 1.125rem; }
+
+/* Merkmalzeile */
+
+.trust-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  list-style: none;
+  padding: 0;
+  font-size: 1.0625rem;
+  color: var(--ink-muted);
+}
+
+.trust-row li { display: flex; align-items: center; gap: 0.5rem; }
+.trust-row svg { width: 18px; height: 18px; color: var(--accent); flex-shrink: 0; }
+
+/* Preisblock */
+
+.price-panel {
+  display: grid;
+  gap: var(--sp-4);
+  padding: var(--sp-4);
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+
+@media (min-width: 56em) {
+  .price-panel { grid-template-columns: 1fr 1px 1fr; align-items: center; gap: var(--sp-5); padding: var(--sp-5); }
+  .price-panel__divider { background: var(--line); width: 1px; height: 100%; }
+}
+
+.price-panel__divider { background: var(--line); height: 1px; }
+
+.price-figure { display: flex; align-items: baseline; gap: 0.55rem; flex-wrap: wrap; }
+.price-figure__value {
+  font-family: var(--font-brand);
+  font-size: clamp(3rem, 2.2rem + 3.4vw, 4.5rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+  color: var(--ink);
+}
+.price-figure__unit { font-size: var(--step-1); color: var(--ink-subtle); font-weight: 500; }
+.price-figure + p { margin-top: var(--sp-2); color: var(--ink-muted); }
+
+/* Steuerhinweis unter dem Preis, bewusst klein und ruhig */
+.price-figure__note {
+  margin-top: var(--sp-2);
+  font-size: 0.9375rem;
+  color: var(--ink-subtle);
+}
+
+.price-list { list-style: none; padding: 0; display: grid; gap: 0.75rem; }
+
+.price-list li {
+  display: grid;
+  grid-template-columns: 1.25rem 1fr;
+  gap: 0.75rem;
+  align-items: start;
+  font-size: 1.125rem;
+  color: var(--ink-muted);
+}
+
+.price-list svg { width: 18px; height: 18px; color: var(--accent); margin-top: 0.3rem; }
+.price-list strong { color: var(--ink); font-weight: 600; }
+
+/* Zeilenliste für Beispiele und Anfahrtsstaffel */
+
+.example-list { list-style: none; padding: 0; border-top: 1px solid var(--line); }
+
+.example-list li {
+  display: grid;
+  gap: 0.25rem var(--sp-3);
+  padding-block: var(--sp-2);
+  border-bottom: 1px solid var(--line);
+}
+
+@media (min-width: 44em) {
+  .example-list li { grid-template-columns: 1fr auto; align-items: baseline; }
+}
+
+.example-list__label { font-weight: 600; }
+.example-list__label span { display: block; font-weight: 400; font-size: 1.0625rem; color: var(--ink-subtle); margin-top: 0.15rem; }
+.example-list__value {
+  font-family: var(--font-mono);
+  font-size: 1.0625rem;
+  color: var(--accent-text);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* FAQ */
+
+.faq { border-top: 1px solid var(--line); }
+.faq details { border-bottom: 1px solid var(--line); }
+
+.faq summary {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding-block: var(--sp-2);
+  min-height: 48px;
+  font-family: var(--font-brand);
+  font-size: var(--step-1);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  cursor: pointer;
+  list-style: none;
+  transition: color var(--dur) var(--ease);
+}
+
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary:hover { color: var(--accent-text); }
+
+.faq summary::after {
+  content: '';
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  margin-top: 0.6rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 260ms var(--ease);
+}
+
+.faq details[open] summary::after { transform: rotate(-135deg); margin-top: 0.85rem; }
+
+.faq details > div { padding-bottom: var(--sp-3); max-width: var(--measure); color: var(--ink-muted); }
+.faq details > div > * + * { margin-top: var(--sp-2); }
+
+/* Kontaktkarte */
+
+.contact-cards { display: grid; gap: var(--sp-2); }
+
+@media (min-width: 52em) {
+  .contact-cards { grid-template-columns: repeat(3, 1fr); gap: var(--sp-3); }
+}
+
+.contact-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: var(--sp-3);
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  text-decoration: none;
+  transition: border-color var(--dur) var(--ease), transform var(--dur) var(--ease),
+              box-shadow var(--dur) var(--ease);
+}
+
+.contact-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  color: inherit;
+}
+
+.contact-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--accent-wash);
+  color: var(--accent-text);
+  margin-bottom: var(--sp-1);
+}
+
+.contact-card__icon svg { width: 21px; height: 21px; }
+
+.contact-card__label {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--ink-subtle);
+}
+
+.contact-card__value {
+  font-family: var(--font-brand);
+  font-size: var(--step-1);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  word-break: break-word;
+}
+
+.contact-card__note { font-size: 1.0625rem; color: var(--ink-muted); }
+
+/* Ortsliste */
+
+.area-list { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; }
+
+.area-list li {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  font-size: 1.0625rem;
+  color: var(--ink-muted);
+  background: var(--bg-raised);
+}
+
+/* Hinweisbox */
+
+.note {
+  padding: var(--sp-3);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--bg-sunken);
+  font-size: 1.125rem;
+  color: var(--ink-muted);
+}
+
+.note strong { color: var(--ink); }
+.note > * + * { margin-top: 0.75rem; }
+
+/* Aufruf-Abschnitt */
+
+.cta-band {
+  display: grid;
+  gap: var(--sp-3);
+  padding: var(--sp-5) var(--sp-4);
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: var(--radius-lg);
+  text-align: center;
+  justify-items: center;
+}
+
+@media (min-width: 56em) {
+  .cta-band { padding: var(--sp-6); }
+}
+
+.cta-band h2 { font-size: var(--step-3); }
+.cta-band p { color: color-mix(in srgb, var(--bg) 74%, transparent); max-width: 42ch; }
+.cta-band .btn--primary { background: var(--accent); color: var(--accent-ink); }
+.cta-band .btn--primary:hover { background: var(--accent-hover); color: var(--accent-ink); }
+.cta-band .btn--ghost { background: transparent; border-color: color-mix(in srgb, var(--bg) 34%, transparent); color: var(--bg); }
+.cta-band .btn--ghost:hover { background: color-mix(in srgb, var(--bg) 12%, transparent); border-color: color-mix(in srgb, var(--bg) 58%, transparent); color: var(--bg); }
+
+/* Zielgruppen-Marke */
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.75rem;
+  border-radius: 100px;
+  background: var(--accent-wash);
+  color: var(--accent-text);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+/* Datenschutzhinweis ==================================================== */
+
+.privacy-note {
+  position: fixed;
+  left: 0; right: 0;
+  bottom: 4.75rem;
+  z-index: 95;
+  background: var(--bg-raised);
+  border-top: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-md);
+  padding-block: var(--sp-2);
+}
+
+.privacy-note[hidden] { display: none; }
+
+@media (min-width: 84em) {
+  /* Ohne Kontaktleiste am unteren Rand sitzt der Hinweis direkt unten auf */
+  .privacy-note { bottom: 0; padding-bottom: calc(var(--sp-2) + env(safe-area-inset-bottom)); }
+}
+
+.privacy-note__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2) var(--sp-3);
+}
+
+.privacy-note p {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+  max-width: 62ch;
+}
+
+.privacy-note strong { color: var(--ink); }
+.privacy-note .btn { flex-shrink: 0; }
+
+/* 8. BILDER ============================================================== */
+
+.media {
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  background: var(--img-tint);
+}
+
+.media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.media--band { aspect-ratio: 16 / 10; }
+.media--wide { aspect-ratio: 3 / 2; }
+
+/* Porträt: hochkant, deshalb ein eigenes Seitenverhältnis. Die Breite ist
+   begrenzt und das Bild mittig gesetzt, sonst füllt es auf dem Handy fast
+   den ganzen Bildschirm und drängt den Text nach unten. */
+.media--portrait { aspect-ratio: 2 / 3; max-width: 22rem; margin-inline: auto; }
+
+@media (min-width: 56em) {
+  .media--band { aspect-ratio: 21 / 8; }
+}
+
+/* 9. SEITENABSCHNITTE ==================================================== */
+
+.hero {
+  position: relative;
+  padding-block: var(--sp-6) var(--sp-7);
+  overflow: hidden;
+}
+
+@media (min-width: 56em) {
+  .hero { padding-block: var(--sp-8) var(--sp-7); }
+}
+
+/* Feines Punktraster statt farbigem Farbverlauf: greift das Netzknoten-Motiv
+   der Bildmarke auf und bleibt so leise, dass der Text davor ruhig steht. */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(currentColor 1px, transparent 1px);
+  background-size: 26px 26px;
+  color: var(--ink);
+  opacity: 0.06;
+  -webkit-mask-image: radial-gradient(125% 85% at 82% 8%, #000 0%, transparent 60%);
+  mask-image: radial-gradient(125% 85% at 82% 8%, #000 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.hero > .wrap { position: relative; }
+
+.hero__inner { max-width: 54rem; }
+
+.hero__flag {
+  display: inline-flex;
+  /* Nicht zentriert: bricht die Ortsliste auf schmalen Geräten um, säße der
+     Punkt sonst mittig zwischen beiden Zeilen statt neben der ersten. */
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.35rem 0.85rem 0.35rem 0.6rem;
+  margin-bottom: var(--sp-3);
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  background: var(--bg-raised);
+  font-size: 1rem;
+  color: var(--ink-muted);
+}
+
+.hero__flag i {
+  width: 7px; height: 7px;
+  margin-top: 0.62rem;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+.hero h1 { margin-bottom: var(--sp-3); }
+.hero .lede { margin-bottom: var(--sp-4); }
+.hero .btn-row { margin-bottom: var(--sp-4); }
+
+/* Solange die feste Kontaktleiste unten sichtbar ist (unter 84em), bieten die
+   Knöpfe im Hero dieselben zwei Aktionen ein zweites Mal an. Sie entfallen
+   dort und tauchen erst auf, wenn die Leiste verschwindet. */
+@media (max-width: 83.99em) {
+  .hero .btn-row { display: none; }
+  .hero .lede { margin-bottom: var(--sp-3); }
+
+  /* Aus demselben Grund verschwinden alle übrigen Telefon-Knöpfe im Inhalt:
+     Anrufen steht unten dauerhaft in der Leiste, ein zweiter Knopf daneben
+     ist nur Wiederholung. Nicht betroffen sind die Kontaktkarten auf
+     /kontakt, dort ist der Weg der Inhalt, und der Knopf im aufgeklappten
+     Menü, das die Leiste verdeckt. Ab 84em kommen sie zurück, weil dann die
+     Leiste verschwindet und der Knopf in der Kopfzeile auftaucht. */
+  .btn-row .btn[href^="tel:"] { display: none; }
+}
+
+.page-head {
+  padding-block: var(--sp-6) var(--sp-5);
+  border-bottom: 1px solid var(--line);
+}
+
+@media (min-width: 56em) {
+  .page-head { padding-block: var(--sp-7) var(--sp-5); }
+}
+
+.page-head h1 { font-size: var(--step-4); margin-bottom: var(--sp-3); }
+.page-head .lede { font-size: var(--step-1); }
+
+/* Split-Layout */
+
+.split { display: grid; gap: var(--sp-4); }
+
+@media (min-width: 56em) {
+  .split { grid-template-columns: 1fr 1fr; gap: var(--sp-6); align-items: center; }
+  .split--wide-left { grid-template-columns: 1.15fr 1fr; }
+  .split--wide-right { grid-template-columns: 1fr 1.15fr; }
+  .split--top { align-items: start; }
+}
+
+/* Zahlenreihe */
+
+.stat-row { display: grid; gap: var(--sp-3); }
+
+@media (min-width: 40em) {
+  .stat-row--3 { grid-template-columns: repeat(3, 1fr); }
+}
+
+.stat { padding-top: var(--sp-2); border-top: 1px solid var(--line-strong); }
+.stat__value {
+  font-family: var(--font-brand);
+  font-size: var(--step-3);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.stat__label { font-size: 1.0625rem; color: var(--ink-muted); margin-top: 0.25rem; }
+
+/* Rechtstexte */
+
+.legal { padding-block: var(--sp-5) var(--sp-7); }
+.legal h2 { font-size: var(--step-2); margin-top: var(--sp-5); }
+.legal h3 { font-size: var(--step-1); margin-top: var(--sp-4); }
+.legal h2:first-of-type { margin-top: var(--sp-4); }
+.legal p, .legal li { color: var(--ink-muted); font-size: 1.125rem; }
+.legal address { font-style: normal; color: var(--ink); line-height: 1.9; }
+
+.legal__meta {
+  margin-top: var(--sp-5);
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--line);
+  font-size: 1rem;
+  color: var(--ink-subtle);
+}
+
+/* Platzhalter, die vor dem Livegang ersetzt werden müssen */
+.todo {
+  background: var(--accent-wash);
+  border-bottom: 2px solid var(--accent);
+  padding: 0.05em 0.3em;
+  border-radius: 3px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* 10. FUSSZEILE ========================================================== */
+
+.footer {
+  padding-block: var(--sp-5) var(--sp-4);
+  border-top: 1px solid var(--line);
+  background: var(--bg-sunken);
+}
+
+.footer__grid { display: grid; gap: var(--sp-4); }
+
+@media (min-width: 52em) {
+  .footer__grid { grid-template-columns: 1.6fr 1fr 1fr; gap: var(--sp-5); }
+}
+
+.footer__intro p { margin-top: var(--sp-2); color: var(--ink-muted); font-size: 1.0625rem; max-width: 34ch; }
+
+.footer h2 {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--ink-subtle);
+  margin-bottom: var(--sp-2);
+}
+
+.footer ul { list-style: none; padding: 0; display: grid; gap: 0.6rem; }
+.footer li { font-size: 1.0625rem; color: var(--ink-muted); }
+.footer a { font-size: 1.0625rem; color: var(--ink-muted); text-decoration: none; }
+.footer a:hover { color: var(--accent-text); }
+
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem var(--sp-3);
+  justify-content: space-between;
+  align-items: center;
+  margin-top: var(--sp-5);
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--line);
+  font-size: 1rem;
+  color: var(--ink-subtle);
+}
+
+.footer__bottom ul { display: flex; gap: var(--sp-3); }
+.footer__bottom a { font-size: 1rem; }
+
+/* 11. MOBILE-KONTAKTLEISTE =============================================== */
+
+.callbar {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 90;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem calc(0.5rem + env(safe-area-inset-bottom));
+  /* Deckend statt weichgezeichnet, siehe Begründung bei .header */
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+}
+
+.callbar .btn { min-height: 50px; }
+
+body { padding-bottom: 4.75rem; }
+
+@media (min-width: 84em) {
+  .callbar { display: none; }
+  body { padding-bottom: 0; }
+}
+
+/* 12. BEWEGUNG =========================================================== */
+
+/* Nur mit JavaScript verstecken: Eingeblendet wird ausschließlich per Skript.
+   Ohne die Bindung an ".js" bliebe der gesamte Seiteninhalt unsichtbar, sobald
+   JavaScript fehlt oder scheitert, auch für Suchmaschinen ohne JS-Ausführung. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 620ms var(--ease), transform 620ms var(--ease);
+}
+
+.js .reveal.is-visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .js .reveal { opacity: 1; transform: none; }
+}
+
+/* 13. DRUCK ============================================================== */
+
+@media print {
+  .header, .callbar, .mobile-nav, .cta-band, .skip-link, .theme-toggle { display: none !important; }
+  body { padding-bottom: 0; color: #000; background: #fff; font-size: 11pt; }
+  a::after { content: ' (' attr(href) ')'; font-size: 9pt; color: #555; }
+  .section { padding-block: 1rem; }
+  .media { break-inside: avoid; }
+}
+
+/* ==========================================================================
+   14. ENTWURF (Stand 01.09.2026)
+
+   Zweck: derselbe Aufbau, ruhiger gesetzt. Geändert wird nur, was die Seite
+   nach Baukasten aussehen lässt, plus das Porträt im Hero.
+
+   1. Ecken von 10/16 px auf 3/4 px. Runde Kanten und weiche Schatten sind das
+      Erkennungszeichen jeder Vorlage; Kanten wirken gesetzt.
+   2. Schatten flacher. Sie sollen Höhe andeuten, nicht Watte sein.
+   3. Die Ortspille im Hero wird zur Zeile. Ein umrandetes Oval mit farbigem
+      Punkt steht so auf jeder zweiten Startseite.
+   4. Die Häkchenreihe wird zu schlichten Angabenzeilen ohne Icons.
+   5. Das Punktraster im Hero entfällt: es lag genau dort, wo jetzt das
+      Porträt steht, und beides zusammen ist zu viel.
+   6. Porträt rechts im Hero, verblasst, in beiden Darstellungen abgestimmt.
+
+   Farben, Schriften, Wortmarke, Texte und Aufbau bleiben unverändert.
+   ========================================================================== */
+
+:root {
+  --radius:    3px;
+  --radius-lg: 4px;
+  --shadow-sm: 0 1px 1px rgba(15, 27, 45, 0.04);
+  --shadow-md: 0 8px 20px -16px rgba(15, 27, 45, 0.32);
+
+  /* Helle Darstellung: der weiße Studiogrund geht von selbst in die Fläche
+     über, das Porträt darf deshalb kräftiger stehen. */
+  --portrait-opacity: 0.52;
+  --portrait-filter:  grayscale(0.18) saturate(0.92) contrast(1.02);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --shadow-sm: 0 1px 1px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 8px 20px -16px rgba(0, 0, 0, 0.7);
+    /* Dunkle Darstellung: der helle Grund würde leuchten, darum deutlich
+       schwächer, entsättigt und abgedunkelt. */
+    /* 0.2 war zu schwach: der Unterschied zwischen Gesicht und Studiogrund
+       lag bei rund 8 % Helligkeit, da ist nichts mehr zu erkennen. Mehr
+       Deckkraft, weniger Entsaettigung und mehr Kontrast trennen die Zuege
+       wieder vom Hintergrund. */
+    --portrait-opacity: 0.42;
+    --portrait-filter:  grayscale(0.4) saturate(0.65) contrast(1.12) brightness(0.92);
+  }
+}
+
+:root[data-theme='dark'] {
+  --shadow-sm: 0 1px 1px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 20px -16px rgba(0, 0, 0, 0.7);
+  --portrait-opacity: 0.42;
+  --portrait-filter:  grayscale(0.4) saturate(0.65) contrast(1.12) brightness(0.92);
+}
+
+/* --- Hero ---------------------------------------------------------------- */
+
+.hero { isolation: isolate; }
+.hero::before { display: none; }
+.hero > .wrap { z-index: 1; }
+.hero__inner { max-width: 44rem; }
+
+/* --- Variante B: grosse Groteske, stark reduziert -------------------------
+   Gewaehlt am 01.09. Nur Inter, dafuer sehr gross und eng gesetzt, kein
+   Schmuck, kein Marker, viel Weissraum. Der Text bleibt unveraendert.
+
+   Weil die Ueberschrift jetzt in Inter steht, wechseln auch die uebrigen
+   Ueberschriften mit. Sonst waere der Kopfbereich der einzige Ausreisser.
+   Space Grotesk bleibt der Wortmarke im Seitenkopf vorbehalten; die stammt
+   aus dem Logo und wird nicht angeruehrt.
+   ------------------------------------------------------------------------ */
+
+h1, h2, h3, h4 { font-family: var(--font-sans); }
+
+/* Inter laeuft breiter als Space Grotesk. Ohne engere Laufweite wirkten die
+   Ueberschriften sonst auseinandergezogen. */
+h1 { letter-spacing: -0.038em; }
+h2 { letter-spacing: -0.032em; }
+h3, h4 { letter-spacing: -0.022em; }
+
+.hero h1 {
+  font-weight: 600;
+  font-size: clamp(2.6rem, 1.85rem + 3.2vw, 4.4rem);
+  line-height: 1.02;
+  letter-spacing: -0.042em;
+  max-width: 14ch;
+  margin-bottom: 0;
+}
+
+/* Angaben untereinander statt in einer Reihe: ruhiger und auf jedem Geraet
+   gleich. Ohne Haekchen, ohne Marker, ohne Linie darueber. */
+.hero .trust-row {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: var(--sp-5);
+  max-width: 33rem;
+  color: var(--ink-subtle);
+  font-size: 1rem;
+  border-top: 0;
+  padding-top: 0;
+}
+
+.hero .trust-row li::before { content: none; }
+
+/* Die Ortszeile steht jetzt unten und leiser: sie ordnet ein, sie fuehrt nicht. */
+.hero .hero__flag {
+  display: inline-flex;
+  margin-top: var(--sp-4);
+  margin-bottom: 0;
+  font-size: 0.9375rem;
+  color: var(--ink-subtle);
+}
+
+.hero .hero__flag i { margin-top: 0.52rem; }
+
+/* Wenn die Knoepfe im Hero sichtbar sind (ab 84em), stehen sie zwischen
+   Angaben und Ortszeile. */
+.hero .btn-row { margin-bottom: 0; margin-top: var(--sp-4); }
+
+@media (min-width: 56em) {
+  .hero {
+    display: flex;
+    align-items: center;
+    min-height: clamp(32rem, 70vh, 44rem);
+    padding-block: var(--sp-7);
+  }
+  .hero > .wrap { width: 100%; }
+}
+
+.hero__portrait {
+  position: absolute;
+  z-index: 0;
+  inset: 0 0 0 auto;
+  width: min(46%, 40rem);
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero__portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 46% 14%;
+  /* Naeher heran: je weniger Studiogrund im Bild steht, desto kleiner der
+     helle Hof um die Person, besonders in der dunklen Darstellung. */
+  transform: scale(1.22);
+  transform-origin: 46% 22%;
+  opacity: var(--portrait-opacity);
+  filter: var(--portrait-filter);
+  /* Die Maske legt das Licht um die Person und lässt die Ecken frei, damit
+     kein Rechteck im Hintergrund steht. */
+  -webkit-mask-image: radial-gradient(56% 70% at 49% 42%, #000 6%, rgba(0, 0, 0, 0.48) 42%, transparent 76%);
+          mask-image: radial-gradient(56% 70% at 49% 42%, #000 6%, rgba(0, 0, 0, 0.48) 42%, transparent 76%);
+}
+
+/* Auslauf nach links, oben und unten: der Text steht auf ruhigem Grund. */
+.hero__portrait::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg,  var(--bg) 0%, transparent 70%),
+    linear-gradient(180deg, var(--bg) 0%, transparent 22%),
+    linear-gradient(0deg,   var(--bg) 0%, transparent 30%);
+}
+
+/* Auf schmalen Geraeten laeuft der Text zwangslaeufig ueber das Bild. Es
+   rueckt darum weiter nach rechts aus dem Satzspiegel und wird schwaecher,
+   je weniger Platz bleibt. */
+@media (max-width: 55.99em) {
+  /* Volle Hoehe, damit das Gesicht auf mittlerer Hoehe steht und erkennbar
+     bleibt; nach rechts aus dem Satzspiegel geschoben. */
+  .hero__portrait { width: 56%; inset: 0 -6% 0 auto; height: auto; }
+  .hero__portrait img { opacity: calc(var(--portrait-opacity) * 0.62); }
+}
+
+@media (max-width: 34em) {
+  .hero__portrait { width: 66%; inset: 0 -13% auto auto; height: min(46%, 16rem); }
+  .hero__portrait img { opacity: calc(var(--portrait-opacity) * 0.5); }
+}
+
+/* --- Ortszeile statt Pille ----------------------------------------------- */
+
+.hero__flag {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--ink-muted);
+}
+
+.hero__flag i { width: 6px; height: 6px; margin-top: 0.42rem; }
+
+/* --- Merkmalzeile ohne Häkchen ------------------------------------------- */
+
+.trust-row { gap: 0.5rem 1.75rem; }
+
+/* Haekchen in Signalfarbe sind das Erkennungszeichen jeder Vorlage. Sie
+   entfallen ersatzlos; der Abstand traegt die Aufzaehlung. */
+.trust-row svg { display: none; }
+.trust-row li { gap: 0; }

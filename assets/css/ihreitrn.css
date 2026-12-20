@@ -553,3 +553,6 @@ a[href^="tel:"],a[href^="tel:"] *,a[href*="wa.me"],a[href*="wa.me"] *,.bento__an
 .bento__klein .bento__rd{display:inline-flex;align-items:center;align-self:flex-start;height:2.5rem;margin-top:auto;padding:0 1.1rem;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px rgba(29,29,31,.14);color:var(--tinte);font-size:1rem;font-weight:400;text-decoration:none;transition:transform .16s var(--aus),background-color .2s ease}
 .bento__rd:active{transform:scale(.97)}
 @media (hover:hover) and (pointer:fine){.bento__rd:hover{background:#f7f8f9}}
+/* 20.12.2026 Tamer: Google-Bewertungen in der Kachel „Vor Ort“, springt zu „Das sagen Kunden auf Google“ */
+.bento__klein .bento__gb{gap:.4rem;padding:0 1rem 0 .85rem;white-space:nowrap}
+.bento__stern{color:var(--akzent-tief);font-size:1.05em;line-height:1}

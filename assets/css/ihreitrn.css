@@ -565,3 +565,13 @@ a[href^="tel:"],a[href^="tel:"] *,a[href*="wa.me"],a[href*="wa.me"] *,.bento__an
 .portrait-kopf__pic{justify-self:center}
 .portrait-kopf__bild{height:clamp(460px,38vw,700px);object-position:center bottom}
 }
+/* 20.12.2026 Startbereich Handy ruhiger: Bewertung als Textzeile unter dem Knopf, Kacheln als Zeilen ohne Kasten */
+.bento__bewertung{display:none}
+@media (max-width:63.99em){
+.bento__bewertung{display:flex;align-items:center;gap:.55rem;margin-top:1.1rem;font-size:15px;color:var(--auge);text-decoration:none}
+.bento__sterne{color:var(--akzent-tief);letter-spacing:.06em;font-size:15px}
+.bento .bento__klein{background:none!important;box-shadow:none!important;border:0;border-radius:0;padding:1.1rem .5rem}
+.bento .bento__klein+.bento__klein{border-top:1px solid #dcdbd6}
+.bento .bento__klein .bento__rd{display:none}
+.bento__bild{margin-top:.5rem}.bento__bild img{object-position:55% 12%}
+}

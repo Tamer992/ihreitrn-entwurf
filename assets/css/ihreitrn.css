@@ -507,3 +507,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .mehrstufig__balken span{background:var(--tinte)}
 /* 20.12.2026 Tamer: Schattierungen am Silberknopf wirken nach KI. Flaches Silber, kein Verlauf, kein Schatten, nur feine Kante. */
 :root{--silber:#e4e6e9;--silber-hover:#d8dbdf;--silber-kante:inset 0 0 0 1px rgba(29,29,31,.2)}
+/* 20.12.2026 Tamer: Knopf soll silbern und elegant wirken, Schrift normal statt fett. Leiser Metallverlauf, feine Kante, Lichtkante oben, kein Schatten darunter. */
+:root{--silber:linear-gradient(180deg,#f7f8f9 0%,#e6e8eb 55%,#d6d9dd 100%);--silber-hover:linear-gradient(180deg,#fbfbfc 0%,#eceef0 55%,#dfe2e5 100%);--silber-kante:inset 0 0 0 1px rgba(29,29,31,.16),inset 0 1px 0 rgba(255,255,255,.9)}
+.knopf--akzent,.bento__anruf .bento__nummer{font-weight:400;letter-spacing:0}

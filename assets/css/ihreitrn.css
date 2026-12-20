@@ -510,3 +510,5 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 /* 20.12.2026 Tamer: Knopf soll silbern und elegant wirken, Schrift normal statt fett. Leiser Metallverlauf, feine Kante, Lichtkante oben, kein Schatten darunter. */
 :root{--silber:linear-gradient(180deg,#f7f8f9 0%,#e6e8eb 55%,#d6d9dd 100%);--silber-hover:linear-gradient(180deg,#fbfbfc 0%,#eceef0 55%,#dfe2e5 100%);--silber-kante:inset 0 0 0 1px rgba(29,29,31,.16),inset 0 1px 0 rgba(255,255,255,.9)}
 .knopf--akzent,.bento__anruf .bento__nummer{font-weight:400;letter-spacing:0}
+/* 20.12.2026 Tamer: Anruf- und WhatsApp-Knöpfe in normaler Schrift statt fett (alle Links auf Telefon und WhatsApp, auch Schnellleiste am Handy) */
+a[href^="tel:"],a[href^="tel:"] *,a[href*="wa.me"],a[href*="wa.me"] *,.bento__anruf .bento__nummer,.bento__anruf .bento__wa{font-weight:400}
